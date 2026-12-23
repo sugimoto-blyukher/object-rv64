@@ -1,0 +1,1 @@
+PASS 100 RESET_HOLD, ELF upload/readback, RUN and RESULT repetitions in 9.695 s

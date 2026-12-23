@@ -1,0 +1,1 @@
+PASS 1024 paced UART 8N1 byte round trips at 1000000 baud in 16.380 s

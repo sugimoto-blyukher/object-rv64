@@ -1,0 +1,6 @@
+32768-byte TCM
+        8   RAMB36E1
+8 objects.
+131072-byte TCM
+       32   RAMB36E1
+32 objects.

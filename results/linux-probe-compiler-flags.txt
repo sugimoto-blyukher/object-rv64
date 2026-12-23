@@ -1,0 +1,2 @@
+-mabi=lp64
+-march=rv64imac_zicsr_zifencei

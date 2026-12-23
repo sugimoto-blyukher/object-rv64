@@ -1,0 +1,405 @@
+Info: Using uarch 'xilinx' for device 'xc7s50csga324-1'
+
+Info: Parsing XDC file...
+Warning: ignoring unsupported XDC option '-name' (on line 3)
+Warning: ignoring unsupported XDC option '-waveform' (on line 3)
+Warning: ignoring unsupported XDC option '-add' (on line 3)
+Info: Packing constants..
+Info: Inserting IO buffers..
+Info:     IO port 'ddr3_addr[1]' driven by OBUF '$iopadmap$arty_ddr3.ddr3_addr_1'
+Info:     IO port 'ddr3_addr[0]' driven by OBUF '$iopadmap$arty_ddr3.ddr3_addr'
+Info:     IO port 'ddr3_dqs_p[1]' driven by IOBUFDS 'controller.ddr3_phy_inst.genblk5[1].genblk1.IOBUFDS_dqs'
+Info:     IO port 'ddr3_dqs_p[0]' driven by IOBUFDS 'controller.ddr3_phy_inst.genblk5[0].genblk1.IOBUFDS_dqs'
+Info:     IO port 'ddr3_dqs_n[1]' driven by IOBUFDS 'controller.ddr3_phy_inst.genblk5[1].genblk1.IOBUFDS_dqs'
+Info:     IO port 'ddr3_dqs_n[0]' driven by IOBUFDS 'controller.ddr3_phy_inst.genblk5[0].genblk1.IOBUFDS_dqs'
+Info:     IO port 'ddr3_dq[15]' driven by IOBUF 'controller.ddr3_phy_inst.genblk3[15].genblk1.IOBUF_data'
+Info:     IO port 'ddr3_dq[14]' driven by IOBUF 'controller.ddr3_phy_inst.genblk3[14].genblk1.IOBUF_data'
+Info:     IO port 'ddr3_dq[13]' driven by IOBUF 'controller.ddr3_phy_inst.genblk3[13].genblk1.IOBUF_data'
+Info:     IO port 'ddr3_dq[12]' driven by IOBUF 'controller.ddr3_phy_inst.genblk3[12].genblk1.IOBUF_data'
+Info:     IO port 'ddr3_dq[11]' driven by IOBUF 'controller.ddr3_phy_inst.genblk3[11].genblk1.IOBUF_data'
+Info:     IO port 'ddr3_dq[10]' driven by IOBUF 'controller.ddr3_phy_inst.genblk3[10].genblk1.IOBUF_data'
+Info:     IO port 'ddr3_dq[9]' driven by IOBUF 'controller.ddr3_phy_inst.genblk3[9].genblk1.IOBUF_data'
+Info:     IO port 'ddr3_dq[8]' driven by IOBUF 'controller.ddr3_phy_inst.genblk3[8].genblk1.IOBUF_data'
+Info:     IO port 'ddr3_dq[7]' driven by IOBUF 'controller.ddr3_phy_inst.genblk3[7].genblk1.IOBUF_data'
+Info:     IO port 'ddr3_dq[6]' driven by IOBUF 'controller.ddr3_phy_inst.genblk3[6].genblk1.IOBUF_data'
+Info:     IO port 'ddr3_dq[5]' driven by IOBUF 'controller.ddr3_phy_inst.genblk3[5].genblk1.IOBUF_data'
+Info:     IO port 'ddr3_dq[4]' driven by IOBUF 'controller.ddr3_phy_inst.genblk3[4].genblk1.IOBUF_data'
+Info:     IO port 'ddr3_dq[3]' driven by IOBUF 'controller.ddr3_phy_inst.genblk3[3].genblk1.IOBUF_data'
+Info:     IO port 'ddr3_dq[2]' driven by IOBUF 'controller.ddr3_phy_inst.genblk3[2].genblk1.IOBUF_data'
+Info:     IO port 'ddr3_dq[1]' driven by IOBUF 'controller.ddr3_phy_inst.genblk3[1].genblk1.IOBUF_data'
+Info:     IO port 'ddr3_dq[0]' driven by IOBUF 'controller.ddr3_phy_inst.genblk3[0].genblk1.IOBUF_data'
+Info:     IO port 'tx' driven by OBUF '$iopadmap$arty_ddr3.tx'
+Info:     IO port 'rx' driven by IBUF '$iopadmap$arty_ddr3.rx'
+Info:     IO port 'led[3]' driven by OBUF '$iopadmap$arty_ddr3.led_3'
+Info:     IO port 'led[2]' driven by OBUF '$iopadmap$arty_ddr3.led_2'
+Info:     IO port 'led[1]' driven by OBUF '$iopadmap$arty_ddr3.led_1'
+Info:     IO port 'led[0]' driven by OBUF '$iopadmap$arty_ddr3.led'
+Info:     IO port 'i_rst' driven by IBUF '$iopadmap$arty_ddr3.i_rst'
+Info:     IO port 'i_clk12' driven by IBUF 'cpu_oscillator_input'
+Info:     IO port 'i_clk' driven by IBUF 'oscillator_input'
+Info:     IO port 'ddr3_we_n' driven by OBUF '$iopadmap$arty_ddr3.ddr3_we_n'
+Info:     IO port 'ddr3_reset_n' driven by OBUF '$iopadmap$arty_ddr3.ddr3_reset_n'
+Info:     IO port 'ddr3_ras_n' driven by OBUF '$iopadmap$arty_ddr3.ddr3_ras_n'
+Info:     IO port 'ddr3_odt' driven by OBUF '$iopadmap$arty_ddr3.ddr3_odt'
+Info:     IO port 'ddr3_dm[1]' driven by OBUF 'controller.ddr3_phy_inst.genblk4[1].genblk1.OBUF_dm'
+Info:     IO port 'ddr3_dm[0]' driven by OBUF 'controller.ddr3_phy_inst.genblk4[0].genblk1.OBUF_dm'
+Info:     IO port 'ddr3_cs_n' driven by OBUF '$iopadmap$arty_ddr3.ddr3_cs_n'
+Info:     IO port 'ddr3_clk_p' driven by OBUFDS 'controller.ddr3_phy_inst.genblk2.OBUFDS_inst'
+Info:     IO port 'ddr3_clk_n' driven by OBUFDS 'controller.ddr3_phy_inst.genblk2.OBUFDS_inst'
+Info:     IO port 'ddr3_cke' driven by OBUF '$iopadmap$arty_ddr3.ddr3_cke'
+Info:     IO port 'ddr3_cas_n' driven by OBUF '$iopadmap$arty_ddr3.ddr3_cas_n'
+Info:     IO port 'ddr3_ba[2]' driven by OBUF '$iopadmap$arty_ddr3.ddr3_ba_2'
+Info:     IO port 'ddr3_ba[1]' driven by OBUF '$iopadmap$arty_ddr3.ddr3_ba_1'
+Info:     IO port 'ddr3_ba[0]' driven by OBUF '$iopadmap$arty_ddr3.ddr3_ba'
+Info:     IO port 'ddr3_addr[13]' driven by OBUF '$iopadmap$arty_ddr3.ddr3_addr_13'
+Info:     IO port 'ddr3_addr[12]' driven by OBUF '$iopadmap$arty_ddr3.ddr3_addr_12'
+Info:     IO port 'ddr3_addr[11]' driven by OBUF '$iopadmap$arty_ddr3.ddr3_addr_11'
+Info:     IO port 'ddr3_addr[10]' driven by OBUF '$iopadmap$arty_ddr3.ddr3_addr_10'
+Info:     IO port 'ddr3_addr[9]' driven by OBUF '$iopadmap$arty_ddr3.ddr3_addr_9'
+Info:     IO port 'ddr3_addr[8]' driven by OBUF '$iopadmap$arty_ddr3.ddr3_addr_8'
+Info:     IO port 'ddr3_addr[7]' driven by OBUF '$iopadmap$arty_ddr3.ddr3_addr_7'
+Info:     IO port 'ddr3_addr[6]' driven by OBUF '$iopadmap$arty_ddr3.ddr3_addr_6'
+Info:     IO port 'ddr3_addr[5]' driven by OBUF '$iopadmap$arty_ddr3.ddr3_addr_5'
+Info:     IO port 'ddr3_addr[4]' driven by OBUF '$iopadmap$arty_ddr3.ddr3_addr_4'
+Info:     IO port 'ddr3_addr[3]' driven by OBUF '$iopadmap$arty_ddr3.ddr3_addr_3'
+Info:     IO port 'ddr3_addr[2]' driven by OBUF '$iopadmap$arty_ddr3.ddr3_addr_2'
+Info:     Constraining 'ddr3_addr[1]' to pad 'X114Y142/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_addr[0]' to pad 'X114Y136/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'ddr3_dqs_p[1]' to pad 'X114Y123/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_dqs_p[0]' to pad 'X114Y111/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_dqs_n[1]' to pad 'X114Y123/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'ddr3_dqs_n[0]' to pad 'X114Y111/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'ddr3_dq[15]' to pad 'X114Y127/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_dq[14]' to pad 'X114Y121/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_dq[13]' to pad 'X114Y127/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'ddr3_dq[12]' to pad 'X114Y119/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'ddr3_dq[11]' to pad 'X114Y125/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_dq[10]' to pad 'X114Y121/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'ddr3_dq[9]' to pad 'X114Y129/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'ddr3_dq[8]' to pad 'X114Y125/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'ddr3_dq[7]' to pad 'X114Y113/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'ddr3_dq[6]' to pad 'X114Y115/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_dq[5]' to pad 'X114Y115/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'ddr3_dq[4]' to pad 'X114Y113/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_dq[3]' to pad 'X114Y117/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_dq[2]' to pad 'X114Y107/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'ddr3_dq[1]' to pad 'X114Y109/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_dq[0]' to pad 'X114Y109/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'tx' to pad 'X0Y155/IOB_X0Y0.IOB33.PAD'
+Info:     Constraining 'rx' to pad 'X0Y154/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'led[3]' to pad 'X0Y90/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'led[2]' to pad 'X0Y88/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'led[1]' to pad 'X0Y88/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'led[0]' to pad 'X0Y86/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'i_rst' to pad 'X0Y90/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'i_clk12' to pad 'X0Y80/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'i_clk' to pad 'X114Y129/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_we_n' to pad 'X114Y155/IOB_X0Y0.IOB33.PAD'
+Info:     Constraining 'ddr3_reset_n' to pad 'X114Y105/IOB_X0Y0.IOB33.PAD'
+Info:     Constraining 'ddr3_ras_n' to pad 'X114Y134/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'ddr3_odt' to pad 'X114Y144/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'ddr3_dm[1]' to pad 'X114Y119/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_dm[0]' to pad 'X114Y107/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_cs_n' to pad 'X114Y132/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_clk_p' to pad 'X114Y148/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_clk_n' to pad 'X114Y148/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'ddr3_cke' to pad 'X114Y132/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'ddr3_cas_n' to pad 'X114Y138/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_ba[2]' to pad 'X114Y136/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_ba[1]' to pad 'X114Y134/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_ba[0]' to pad 'X114Y140/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_addr[13]' to pad 'X114Y154/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'ddr3_addr[12]' to pad 'X114Y152/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'ddr3_addr[11]' to pad 'X114Y150/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'ddr3_addr[10]' to pad 'X114Y144/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_addr[9]' to pad 'X114Y146/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_addr[8]' to pad 'X114Y154/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_addr[7]' to pad 'X114Y150/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_addr[6]' to pad 'X114Y146/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'ddr3_addr[5]' to pad 'X114Y152/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'ddr3_addr[4]' to pad 'X114Y142/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'ddr3_addr[3]' to pad 'X114Y140/IOB_X0Y0.IOB33S.PAD'
+Info:     Constraining 'ddr3_addr[2]' to pad 'X114Y138/IOB_X0Y0.IOB33S.PAD'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_addr_1'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_addr'
+Info: Generating input buffer for 'controller.ddr3_phy_inst.genblk3[15].genblk1.IOBUF_data'
+Info: Generating output buffer for 'controller.ddr3_phy_inst.genblk3[15].genblk1.IOBUF_data'
+Info: Generating input buffer for 'controller.ddr3_phy_inst.genblk3[14].genblk1.IOBUF_data'
+Info: Generating output buffer for 'controller.ddr3_phy_inst.genblk3[14].genblk1.IOBUF_data'
+Info: Generating input buffer for 'controller.ddr3_phy_inst.genblk3[13].genblk1.IOBUF_data'
+Info: Generating output buffer for 'controller.ddr3_phy_inst.genblk3[13].genblk1.IOBUF_data'
+Info: Generating input buffer for 'controller.ddr3_phy_inst.genblk3[12].genblk1.IOBUF_data'
+Info: Generating output buffer for 'controller.ddr3_phy_inst.genblk3[12].genblk1.IOBUF_data'
+Info: Generating input buffer for 'controller.ddr3_phy_inst.genblk3[11].genblk1.IOBUF_data'
+Info: Generating output buffer for 'controller.ddr3_phy_inst.genblk3[11].genblk1.IOBUF_data'
+Info: Generating input buffer for 'controller.ddr3_phy_inst.genblk3[10].genblk1.IOBUF_data'
+Info: Generating output buffer for 'controller.ddr3_phy_inst.genblk3[10].genblk1.IOBUF_data'
+Info: Generating input buffer for 'controller.ddr3_phy_inst.genblk3[9].genblk1.IOBUF_data'
+Info: Generating output buffer for 'controller.ddr3_phy_inst.genblk3[9].genblk1.IOBUF_data'
+Info: Generating input buffer for 'controller.ddr3_phy_inst.genblk3[8].genblk1.IOBUF_data'
+Info: Generating output buffer for 'controller.ddr3_phy_inst.genblk3[8].genblk1.IOBUF_data'
+Info: Generating input buffer for 'controller.ddr3_phy_inst.genblk3[7].genblk1.IOBUF_data'
+Info: Generating output buffer for 'controller.ddr3_phy_inst.genblk3[7].genblk1.IOBUF_data'
+Info: Generating input buffer for 'controller.ddr3_phy_inst.genblk3[6].genblk1.IOBUF_data'
+Info: Generating output buffer for 'controller.ddr3_phy_inst.genblk3[6].genblk1.IOBUF_data'
+Info: Generating input buffer for 'controller.ddr3_phy_inst.genblk3[5].genblk1.IOBUF_data'
+Info: Generating output buffer for 'controller.ddr3_phy_inst.genblk3[5].genblk1.IOBUF_data'
+Info: Generating input buffer for 'controller.ddr3_phy_inst.genblk3[4].genblk1.IOBUF_data'
+Info: Generating output buffer for 'controller.ddr3_phy_inst.genblk3[4].genblk1.IOBUF_data'
+Info: Generating input buffer for 'controller.ddr3_phy_inst.genblk3[3].genblk1.IOBUF_data'
+Info: Generating output buffer for 'controller.ddr3_phy_inst.genblk3[3].genblk1.IOBUF_data'
+Info: Generating input buffer for 'controller.ddr3_phy_inst.genblk3[2].genblk1.IOBUF_data'
+Info: Generating output buffer for 'controller.ddr3_phy_inst.genblk3[2].genblk1.IOBUF_data'
+Info: Generating input buffer for 'controller.ddr3_phy_inst.genblk3[1].genblk1.IOBUF_data'
+Info: Generating output buffer for 'controller.ddr3_phy_inst.genblk3[1].genblk1.IOBUF_data'
+Info: Generating input buffer for 'controller.ddr3_phy_inst.genblk3[0].genblk1.IOBUF_data'
+Info: Generating output buffer for 'controller.ddr3_phy_inst.genblk3[0].genblk1.IOBUF_data'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.tx'
+Info: Generating input buffer for '$iopadmap$arty_ddr3.rx'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.led_3'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.led_2'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.led_1'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.led'
+Info: Generating input buffer for '$iopadmap$arty_ddr3.i_rst'
+Info: Generating input buffer for 'cpu_oscillator_input'
+Info: Generating input buffer for 'oscillator_input'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_we_n'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_reset_n'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_ras_n'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_odt'
+Info: Generating output buffer for 'controller.ddr3_phy_inst.genblk4[1].genblk1.OBUF_dm'
+Info: Generating output buffer for 'controller.ddr3_phy_inst.genblk4[0].genblk1.OBUF_dm'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_cs_n'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_cke'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_cas_n'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_ba_2'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_ba_1'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_ba'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_addr_13'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_addr_12'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_addr_11'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_addr_10'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_addr_9'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_addr_8'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_addr_7'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_addr_6'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_addr_5'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_addr_4'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_addr_3'
+Info: Generating output buffer for '$iopadmap$arty_ddr3.ddr3_addr_2'
+Info:     Created 3 INVERTER cells from:
+Info:              3x INV
+Info:     Created 57 PAD cells from:
+Info:             57x PAD
+Info: Preparing clocking...
+Info: Packing constants..
+Info: Packing IOLOGIC...
+Info:    binding input delay cell 'controller.ddr3_phy_inst.genblk3[11].IDELAYE2_data' to bel 'X113Y125/IDELAY_X0Y1.IDELAYE2'
+Info:    binding input delay cell 'controller.ddr3_phy_inst.genblk3[5].IDELAYE2_data' to bel 'X113Y115/IDELAY_X0Y0.IDELAYE2'
+Info:    binding input delay cell 'controller.ddr3_phy_inst.genblk3[10].IDELAYE2_data' to bel 'X113Y121/IDELAY_X0Y0.IDELAYE2'
+Info:    binding input delay cell 'controller.ddr3_phy_inst.genblk3[4].IDELAYE2_data' to bel 'X113Y113/IDELAY_X0Y1.IDELAYE2'
+Info:    binding input delay cell 'controller.ddr3_phy_inst.genblk3[0].IDELAYE2_data' to bel 'X113Y109/IDELAY_X0Y0.IDELAYE2'
+Info:    binding input delay cell 'controller.ddr3_phy_inst.genblk5[0].IDELAYE2_dqs' to bel 'X113Y111/IDELAY_X0Y1.IDELAYE2'
+Info:    binding input delay cell 'controller.ddr3_phy_inst.genblk3[3].IDELAYE2_data' to bel 'X113Y117/IDELAY_X0Y1.IDELAYE2'
+Info:    binding input delay cell 'controller.ddr3_phy_inst.genblk3[2].IDELAYE2_data' to bel 'X113Y107/IDELAY_X0Y0.IDELAYE2'
+Info:    binding input delay cell 'controller.ddr3_phy_inst.genblk3[1].IDELAYE2_data' to bel 'X113Y109/IDELAY_X0Y1.IDELAYE2'
+Info:    binding input delay cell 'controller.ddr3_phy_inst.genblk3[9].IDELAYE2_data' to bel 'X113Y129/IDELAY_X0Y0.IDELAYE2'
+Info:    binding input delay cell 'controller.ddr3_phy_inst.genblk3[15].IDELAYE2_data' to bel 'X113Y127/IDELAY_X0Y1.IDELAYE2'
+Info:    binding input delay cell 'controller.ddr3_phy_inst.genblk3[8].IDELAYE2_data' to bel 'X113Y125/IDELAY_X0Y0.IDELAYE2'
+Info:    binding input delay cell 'controller.ddr3_phy_inst.genblk3[14].IDELAYE2_data' to bel 'X113Y121/IDELAY_X0Y1.IDELAYE2'
+Info:    binding input delay cell 'controller.ddr3_phy_inst.genblk3[13].IDELAYE2_data' to bel 'X113Y127/IDELAY_X0Y0.IDELAYE2'
+Info:    binding input delay cell 'controller.ddr3_phy_inst.genblk3[7].IDELAYE2_data' to bel 'X113Y113/IDELAY_X0Y0.IDELAYE2'
+Info:    binding input delay cell 'controller.ddr3_phy_inst.genblk3[12].IDELAYE2_data' to bel 'X113Y119/IDELAY_X0Y0.IDELAYE2'
+Info:    binding input delay cell 'controller.ddr3_phy_inst.genblk5[1].IDELAYE2_dqs' to bel 'X113Y123/IDELAY_X0Y1.IDELAYE2'
+Info:    binding input delay cell 'controller.ddr3_phy_inst.genblk3[6].IDELAYE2_data' to bel 'X113Y115/IDELAY_X0Y1.IDELAYE2'
+Info:    binding input SERDES cell 'controller.ddr3_phy_inst.genblk3[11].ISERDESE2_data' to bel 'X113Y125/ILOGIC_X0Y1.ISERDESE2~ISERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[18].OSERDESE2_cmd' to bel 'X113Y132/OLOGIC_X0Y0.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk3[5].genblk1.OSERDESE2_data' to bel 'X113Y115/OLOGIC_X0Y0.OSERDESE2~OSERDESE2'
+Info:    binding input SERDES cell 'controller.ddr3_phy_inst.genblk3[5].ISERDESE2_data' to bel 'X113Y115/ILOGIC_X0Y0.ISERDESE2~ISERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk5[0].genblk1.OSERDESE2_dqs' to bel 'X113Y111/OLOGIC_X0Y1.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[17].OSERDESE2_cmd' to bel 'X113Y105/OLOGIC_X0Y0.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk3[10].genblk1.OSERDESE2_data' to bel 'X113Y121/OLOGIC_X0Y0.OSERDESE2~OSERDESE2'
+Info:    binding input SERDES cell 'controller.ddr3_phy_inst.genblk3[10].ISERDESE2_data' to bel 'X113Y121/ILOGIC_X0Y0.ISERDESE2~ISERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[16].OSERDESE2_cmd' to bel 'X113Y136/OLOGIC_X0Y1.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk3[4].genblk1.OSERDESE2_data' to bel 'X113Y113/OLOGIC_X0Y1.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[15].OSERDESE2_cmd' to bel 'X113Y134/OLOGIC_X0Y1.OSERDESE2~OSERDESE2'
+Info:    binding input SERDES cell 'controller.ddr3_phy_inst.genblk3[4].ISERDESE2_data' to bel 'X113Y113/ILOGIC_X0Y1.ISERDESE2~ISERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk3[0].genblk1.OSERDESE2_data' to bel 'X113Y109/OLOGIC_X0Y0.OSERDESE2~OSERDESE2'
+Info:    binding input SERDES cell 'controller.ddr3_phy_inst.genblk3[0].ISERDESE2_data' to bel 'X113Y109/ILOGIC_X0Y0.ISERDESE2~ISERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[14].OSERDESE2_cmd' to bel 'X113Y140/OLOGIC_X0Y1.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[13].OSERDESE2_cmd' to bel 'X113Y154/OLOGIC_X0Y0.OSERDESE2~OSERDESE2'
+Info:    binding input SERDES cell 'controller.ddr3_phy_inst.genblk5[0].ISERDESE2_dqs' to bel 'X113Y111/ILOGIC_X0Y1.ISERDESE2~ISERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk3[3].genblk1.OSERDESE2_data' to bel 'X113Y117/OLOGIC_X0Y1.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[9].OSERDESE2_cmd' to bel 'X113Y146/OLOGIC_X0Y1.OSERDESE2~OSERDESE2'
+Info:    binding input SERDES cell 'controller.ddr3_phy_inst.genblk3[3].ISERDESE2_data' to bel 'X113Y117/ILOGIC_X0Y1.ISERDESE2~ISERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[12].OSERDESE2_cmd' to bel 'X113Y152/OLOGIC_X0Y0.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[8].OSERDESE2_cmd' to bel 'X113Y154/OLOGIC_X0Y1.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[11].OSERDESE2_cmd' to bel 'X113Y150/OLOGIC_X0Y0.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk4[1].genblk1.OSERDESE2_dm' to bel 'X113Y119/OLOGIC_X0Y1.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk3[2].genblk1.OSERDESE2_data' to bel 'X113Y107/OLOGIC_X0Y0.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[7].OSERDESE2_cmd' to bel 'X113Y150/OLOGIC_X0Y1.OSERDESE2~OSERDESE2'
+Info:    binding input SERDES cell 'controller.ddr3_phy_inst.genblk3[2].ISERDESE2_data' to bel 'X113Y107/ILOGIC_X0Y0.ISERDESE2~ISERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[10].OSERDESE2_cmd' to bel 'X113Y144/OLOGIC_X0Y1.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[6].OSERDESE2_cmd' to bel 'X113Y146/OLOGIC_X0Y0.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk4[0].genblk1.OSERDESE2_dm' to bel 'X113Y107/OLOGIC_X0Y1.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[0].OSERDESE2_cmd' to bel 'X113Y136/OLOGIC_X0Y0.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[5].OSERDESE2_cmd' to bel 'X113Y152/OLOGIC_X0Y1.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk3[1].genblk1.OSERDESE2_data' to bel 'X113Y109/OLOGIC_X0Y1.OSERDESE2~OSERDESE2'
+Info:    binding input SERDES cell 'controller.ddr3_phy_inst.genblk3[1].ISERDESE2_data' to bel 'X113Y109/ILOGIC_X0Y1.ISERDESE2~ISERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk3[9].genblk1.OSERDESE2_data' to bel 'X113Y129/OLOGIC_X0Y0.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[4].OSERDESE2_cmd' to bel 'X113Y142/OLOGIC_X0Y0.OSERDESE2~OSERDESE2'
+Info:    binding input SERDES cell 'controller.ddr3_phy_inst.genblk3[9].ISERDESE2_data' to bel 'X113Y129/ILOGIC_X0Y0.ISERDESE2~ISERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[3].OSERDESE2_cmd' to bel 'X113Y140/OLOGIC_X0Y0.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk3[15].genblk1.OSERDESE2_data' to bel 'X113Y127/OLOGIC_X0Y1.OSERDESE2~OSERDESE2'
+Info:    binding input SERDES cell 'controller.ddr3_phy_inst.genblk3[15].ISERDESE2_data' to bel 'X113Y127/ILOGIC_X0Y1.ISERDESE2~ISERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[2].OSERDESE2_cmd' to bel 'X113Y138/OLOGIC_X0Y0.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk3[8].genblk1.OSERDESE2_data' to bel 'X113Y125/OLOGIC_X0Y0.OSERDESE2~OSERDESE2'
+Info:    binding input SERDES cell 'controller.ddr3_phy_inst.genblk3[8].ISERDESE2_data' to bel 'X113Y125/ILOGIC_X0Y0.ISERDESE2~ISERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[23].OSERDESE2_cmd' to bel 'X113Y132/OLOGIC_X0Y1.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk3[14].genblk1.OSERDESE2_data' to bel 'X113Y121/OLOGIC_X0Y1.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk5[1].genblk1.OSERDESE2_dqs' to bel 'X113Y123/OLOGIC_X0Y1.OSERDESE2~OSERDESE2'
+Info:    binding input SERDES cell 'controller.ddr3_phy_inst.genblk3[14].ISERDESE2_data' to bel 'X113Y121/ILOGIC_X0Y1.ISERDESE2~ISERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[22].OSERDESE2_cmd' to bel 'X113Y134/OLOGIC_X0Y0.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk3[7].genblk1.OSERDESE2_data' to bel 'X113Y113/OLOGIC_X0Y0.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk3[13].genblk1.OSERDESE2_data' to bel 'X113Y127/OLOGIC_X0Y0.OSERDESE2~OSERDESE2'
+Info:    binding input SERDES cell 'controller.ddr3_phy_inst.genblk3[13].ISERDESE2_data' to bel 'X113Y127/ILOGIC_X0Y0.ISERDESE2~ISERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[21].OSERDESE2_cmd' to bel 'X113Y138/OLOGIC_X0Y1.OSERDESE2~OSERDESE2'
+Info:    binding input SERDES cell 'controller.ddr3_phy_inst.genblk3[7].ISERDESE2_data' to bel 'X113Y113/ILOGIC_X0Y0.ISERDESE2~ISERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[20].OSERDESE2_cmd' to bel 'X113Y155/OLOGIC_X0Y0.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk3[12].genblk1.OSERDESE2_data' to bel 'X113Y119/OLOGIC_X0Y0.OSERDESE2~OSERDESE2'
+Info:    binding input SERDES cell 'controller.ddr3_phy_inst.genblk5[1].ISERDESE2_dqs' to bel 'X113Y123/ILOGIC_X0Y1.ISERDESE2~ISERDESE2'
+Info:    binding input SERDES cell 'controller.ddr3_phy_inst.genblk3[12].ISERDESE2_data' to bel 'X113Y119/ILOGIC_X0Y0.ISERDESE2~ISERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk3[6].genblk1.OSERDESE2_data' to bel 'X113Y115/OLOGIC_X0Y1.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[1].OSERDESE2_cmd' to bel 'X113Y142/OLOGIC_X0Y1.OSERDESE2~OSERDESE2'
+Info:    binding input SERDES cell 'controller.ddr3_phy_inst.genblk3[6].ISERDESE2_data' to bel 'X113Y115/ILOGIC_X0Y1.ISERDESE2~ISERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk1[19].OSERDESE2_cmd' to bel 'X113Y144/OLOGIC_X0Y0.OSERDESE2~OSERDESE2'
+Info:    binding output SERDES cell 'controller.ddr3_phy_inst.genblk3[11].genblk1.OSERDESE2_data' to bel 'X113Y125/OLOGIC_X0Y1.OSERDESE2~OSERDESE2'
+Info:    binding OFB loopback pair 'controller.ddr3_phy_inst.genblk5[1].OSERDESE2_train'/'controller.ddr3_phy_inst.genblk5[1].ISERDESE2_train' to bels 'X1Y3/OLOGIC_X0Y0.OSERDESE2~OSERDESE2' and 'X1Y3/ILOGIC_X0Y0.ISERDESE2~ISERDESE2'
+Info:    binding OFB loopback pair 'controller.ddr3_phy_inst.genblk5[0].OSERDESE2_train'/'controller.ddr3_phy_inst.genblk5[0].ISERDESE2_train' to bels 'X1Y3/OLOGIC_X0Y1.OSERDESE2~OSERDESE2' and 'X1Y3/ILOGIC_X0Y1.ISERDESE2~ISERDESE2'
+Info: Packing cfg...
+Info: Packing PLLs...
+Info: Packing global buffers...
+Info:     Constrained BUFGCTRL 'cpu_clock_buffer' to bel 'X60Y103/BUFGCTRL_X0Y0.BUFGCTRL' based on dedicated routing
+Info:     Constrained PLLE2_ADV_PLLE2_ADV 'clocks.inst.pll_adv_inst' to bel 'X106Y112/PLLE2_ADV_X0Y0.PLLE2_ADV' based on dedicated routing
+Info:     Constrained BUFGCTRL 'clocks.inst.clkout4_buf' to bel 'X60Y108/BUFGCTRL_X0Y0.BUFGCTRL' based on dedicated routing
+Info:     Constrained BUFGCTRL 'clocks.inst.clkout3_buf' to bel 'X60Y108/BUFGCTRL_X0Y5.BUFGCTRL' based on dedicated routing
+Info:     Constrained BUFGCTRL 'clocks.inst.clkout2_buf' to bel 'X60Y108/BUFGCTRL_X0Y6.BUFGCTRL' based on dedicated routing
+Info:     Constrained BUFGCTRL 'clocks.inst.clkout1_buf' to bel 'X60Y108/BUFGCTRL_X0Y7.BUFGCTRL' based on dedicated routing
+Info:     Constrained BUFGCTRL 'clocks.inst.clkf_buf' to bel 'X60Y108/BUFGCTRL_X0Y8.BUFGCTRL' based on dedicated routing
+Info: Packing Gigabit Transceivers..
+Info: Generating derived timing constraints...
+Info:     Derived frequency constraint of 100.0 MHz for net clocks.clk_in1
+Info:     Derived frequency constraint of 12.0 MHz for net input_clk12
+Info:     Derived frequency constraint of 12.0 MHz for net cpu_clk
+Info:     Input frequency of PLL 'clocks.inst.pll_adv_inst' is constrained to 100.0 MHz
+Info:     Derived VCO frequency 1000.0 MHz for PLL 'clocks.inst.pll_adv_inst'
+Info:     Derived frequency constraint of 83.3 MHz for net clocks.inst.clk_out1_clk_wiz_0
+Info:     Derived frequency constraint of 333.3 MHz for net clocks.inst.clk_out2_clk_wiz_0
+Info:     Derived frequency constraint of 200.0 MHz for net clocks.inst.clk_out3_clk_wiz_0
+Info:     Derived frequency constraint of 333.3 MHz for net clocks.inst.clk_out4_clk_wiz_0
+Info:     Derived frequency constraint of 1000.0 MHz for net clocks.inst.clkfbout_clk_wiz_0
+Info:     Derived frequency constraint of 83.3 MHz for net clocks.clk_out1
+Info:     Derived frequency constraint of 333.3 MHz for net clocks.clk_out2
+Info:     Derived frequency constraint of 200.0 MHz for net clocks.clk_out3
+Info:     Derived frequency constraint of 333.3 MHz for net clocks.clk_out4
+Info:     Derived frequency constraint of 1000.0 MHz for net clocks.inst.clkfbout_buf_clk_wiz_0
+Info: Packing MUX[789]s..
+Info: Packing carries..
+Info:    Grouped 4592 MUXCYs and 4592 XORCYs into 300 chains.
+Info:    Moved 436 shared LUTs driving carry S inputs into the carry site.
+Info:    Duplicated 236 shared LUTs driving carry S inputs.
+Info:    Blasted 0 non-chain MUXCYs and 31 non-chain XORCYs to soft logic
+Info: Packing LUTs..
+Info:     Created 28325 SLICE_LUTX cells from:
+Info:           7691x LUT1
+Info:           3314x LUT2
+Info:           3792x LUT3
+Info:           2890x LUT4
+Info:           7081x LUT5
+Info:           3557x LUT6
+Info: Packing DRAM..
+Info:    Transformed 0 tied-low DRAM address inputs to be tied-high
+Info: Packing BRAM..
+Info: BRAM cascade scan: 21 BRAM(s), 0 tie(s) seen, 0 dropped
+Info: Packing DSPs..
+Info:     Created 16 DSP48E1_DSP48E1 cells from:
+Info:             16x DSP48E1
+Info: Found 12 cascaded DSP from 4 roots
+Info: Packing flipflops..
+Info:     Created 8719 SLICE_FFX cells from:
+Info:           8543x FDRE
+Info:            176x FDSE
+Info:     Created 46 SELMUX2_1 cells from:
+Info:             35x MUXF7
+Info:             11x MUXF8
+Info: Constrained 6300 LUTFF pairs.
+Info: Checksum: 0x296840a5
+
+Info: Device utilisation:
+Info: 	          SLICE_LUTX:   28533/  32600    87%
+Info: 	           SLICE_FFX:    8719/  65200    13%
+Info: 	              CARRY4:    1224/   8150    15%
+Info: 	               HARD0:       0/   1664     0%
+Info: 	             DSP48E1:      16/    120    13%
+Info: 	                 PAD:      57/    210    27%
+Info: 	       IOB33M_OUTBUF:       3/    100     3%
+Info: 	       IOB33S_OUTBUF:       3/    102     2%
+Info: 	        IOB33_OUTBUF:      47/    210    22%
+Info: 	     IOB33M_INBUF_EN:       2/    100     2%
+Info: 	     IOB33S_INBUF_EN:       0/    102     0%
+Info: 	      IOB33_INBUF_EN:      20/    210     9%
+Info: 	IOB33M_TERM_OVERRIDE:       0/    100     0%
+Info: 	IOB33S_TERM_OVERRIDE:       0/    102     0%
+Info: 	 IOB33_TERM_OVERRIDE:       0/    210     0%
+Info: 	       PULL_OR_KEEP1:       0/    412     0%
+Info: 	            IDELAYE2:      18/    250     7%
+Info: 	        OLOGICE3_TFF:       0/    210     0%
+Info: 	      OLOGICE3_OUTFF:       0/    210     0%
+Info: 	       OLOGICE3_MISR:       0/    210     0%
+Info: 	           OSERDESE2:      46/    210    21%
+Info: 	        ILOGICE3_IFF:       0/    210     0%
+Info: 	ILOGICE3_ZHOLD_DELAY:       0/    210     0%
+Info: 	           ISERDESE2:      20/    210     9%
+Info: 	               BUFIO:       0/     20     0%
+Info: 	            BUFGCTRL:       6/     32    18%
+Info: 	               BSCAN:       0/      4     0%
+Info: 	            DCIRESET:       1/      1   100%
+Info: 	            DNA_PORT:       0/      1     0%
+Info: 	           EFUSE_USR:       0/      1     0%
+Info: 	                BUFG:       0/     32     0%
+Info: 	              BUFHCE:       0/     72     0%
+Info: 	            FIFO18E1:       0/     75     0%
+Info: 	          IDELAYCTRL:       1/      5    20%
+Info: 	            INVERTER:       3/    102     2%
+Info: 	          MMCME2_ADV:       0/      5     0%
+Info: 	        OLOGICE2_TFF:       0/    210     0%
+Info: 	      OLOGICE2_OUTFF:       0/    210     0%
+Info: 	           PLLE2_ADV:       1/      5    20%
+Info: 	            RAMB18E1:       9/    150     6%
+Info: 	            RAMB36E1:      12/     75    16%
+Info: 	           SELMUX2_1:      46/  25290     0%
+Info: 	        RAMBFIFO36E1:       0/     75     0%
+Info: 	           FRAME_ECC:       0/      1     0%
+Info: 	                ICAP:       0/      2     0%
+Info: 	             STARTUP:       0/      1     0%
+Info: 	          USR_ACCESS:       0/      1     0%
+Info: 	        ILOGICE2_IFF:       0/    210     0%
+Info: 	       OLOGICE2_MISR:       0/    210     0%
+
+Info:     source at X56Y77 reached 576 of 2401 offsets
+Info:     source at X51Y84 reached 564 of 2401 offsets
+Info:     source at X67Y68 reached 697 of 2401 offsets
+Info: Delay matrix: 1421 of 2401 offsets measured from 3 sources in 7.33s (window 24).
+Info: Delay matrix: interpolated 980 structural holes.
+Info: Delay matrix: out-of-window rates 12.4 ps/tile (x), 18.7 ps/tile (y).
+Info: clock-tree: no clock delays measured for xc7s50, global clocks keep their routed delay
+Info: Indexed 258 control sets.
+Info: Placed 57 cells based on constraints.
+Info: Creating initial analytic placement for 21788 cells, random placement wirelen = 4382611.
+Info:     at initial placer iter 0, wirelen = 34625
+Info:     at initial placer iter 1, wirelen = 31021
+Info:     at initial placer iter 2, wirelen = 30897
+Info:     at initial placer iter 3, wirelen = 31034
+Info: Running main analytical placer, max placement attempts per cell = 23509164.
+Info:     at iteration #1, type ALL: wirelen solved = 30917, spread = 1253298, legal = 2097738; time = 526.01s
+Info:     at iteration #2, type ALL: wirelen solved = 84883, spread = 945982, legal = 1449785; time = 365.52s

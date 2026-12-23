@@ -1,0 +1,30 @@
+build/linux/buildroot/images/rootfs.cpio 939008 bytes
+build/linux/images/fw_jump.bin 136120 bytes
+build/linux/images/Image 2830848 bytes
+build/linux/images/board.dtb 1649 bytes
+build/linux/buildroot/target/bin/busybox: ELF 64-bit LSB executable, UCB RISC-V, RVC, soft-float ABI, version 1 (SYSV), statically linked, stripped
+BR2_RISCV_ISA_RVM=y
+BR2_RISCV_ISA_RVA=y
+BR2_RISCV_ISA_RVC=y
+BR2_RISCV_ABI_LP64=y
+BR2_TOOLCHAIN_BUILDROOT_MUSL=y
+BR2_STATIC_LIBS=y
+BR2_REPRODUCIBLE=y
+-mabi=lp64
+-march=rv64imac_zicsr_zifencei
+CONFIG_INITRAMFS_COMPRESSION_NONE=y
+
+Canonical image SHA-256
+2932343f631cdac317591c1c2f21e8c112f25368ebc68e3277acca317c1dc096  build/linux/buildroot/images/rootfs.cpio
+0613367ec13d838694b66e913071155d885f7002306ed745916d0f0dabfe92b6  build/linux/images/fw_jump.bin
+1a3d7c629331bb6ef135702fde40b904cc32b7091705964cf6138b0c9466c73b  build/linux/images/Image
+c40e32c776e433505fe2450db290a9b7135ff4b73c92c2d55bfc00f82dc068ce  build/linux/images/board.dtb
+
+Boot-test artifacts compared byte-for-byte with canonical SDK
+fw_jump.bin identical
+Image identical
+board.dtb identical
+
+Preserved gzip timeout image
+build/probe-images/busybox-sdk-gzip/Image 2470400 bytes
+79b19eabc52d3f69a4b25441005463967c2cb2aed49cbb42c40d84ba59284fda  build/probe-images/busybox-sdk-gzip/Image

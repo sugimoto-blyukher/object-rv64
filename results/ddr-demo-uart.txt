@@ -1,0 +1,2 @@
+  R 41 -- probe (try 3)
+RESULT: NO-RESPONSE -- the design never acked a read: it is either held in reset (i_rst on G15 high) or calibration did not finish (led[3:0] would be off)

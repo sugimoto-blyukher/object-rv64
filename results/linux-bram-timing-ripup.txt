@@ -1,0 +1,10 @@
+Info:     iter=217 wires=709954 overused=0 overuse=0 tmgfail=701 archfail=NA
+Info:     iter=218 wires=709986 overused=0 overuse=0 tmgfail=471 archfail=NA
+Info:     iter=219 wires=710031 overused=0 overuse=0 tmgfail=713 archfail=NA
+Info:     iter=220 wires=709948 overused=0 overuse=0 tmgfail=708 archfail=NA
+Info:     iter=221 wires=710024 overused=0 overuse=0 tmgfail=900 archfail=NA
+Info:     iter=222 wires=709974 overused=0 overuse=0 tmgfail=429 archfail=NA
+Info:     iter=223 wires=709996 overused=0 overuse=0 tmgfail=735 archfail=NA
+Info:     iter=224 wires=709975 overused=0 overuse=0 tmgfail=389 archfail=NA
+Info:     iter=225 wires=710003 overused=0 overuse=0 tmgfail=807 archfail=NA
+Info:     iter=226 wires=709907 overused=0 overuse=0 tmgfail=953 archfail=NA

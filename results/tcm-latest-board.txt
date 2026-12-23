@@ -1,0 +1,7 @@
+{'clock_hz': 12000000, 'tcm_size': 131072, 'ddr_size': 0, 'state': 0, 'ddr_ready': 0}
+{'cycles': 14074, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 14074, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 14074, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 14074, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 14074, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+PASS framed memory, maximum payloads, CRC, exact retry, sequence conflict, halt/resume, reset recovery, ELF hello/echo and ALU benchmark

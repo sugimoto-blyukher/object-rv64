@@ -1,0 +1,40 @@
+Mapped Xilinx cell attribution by net names, source paths, and sequential sinks.
+The routed designs use flattened Yosys netlists. LUT scope here describes its
+transitive sequential sinks, with multi-scope and unattributed LUTs shown separately.
+These counts do not assign a LUT shared across hierarchy to a single source module.
+
+Before (build/arty-linux-single-12MHz-1000000-seed3/arty.json)
+Scope                            LUT         FF     RAM32M     RAM64M  RAM128X1S   RAMB36E1   RAMB18E1
+Board UART                        31         46          0          0          0          0          0
+Board top                          0          8          0          0          0          0          0
+DDR3 PHY or top                   71         10          0          0          0          0          0
+DDR3 controller                 3165       2204          0          0          0          0          0
+DDR3 mailbox                     353        368          0          0          0          0          0
+Framed management               1641       1048          0        192          0          0          3
+L1 D-cache                      1086        756          0          0         32          2          0
+L1 I-cache                      1059        680          0         24          0          2          0
+Other SoC logic                  978        739          4          0          0          0          0
+RV64 core                       9243       2644         22          0          0          0          0
+Shared                          3420          1          0          0          0          0          0
+TCM                               24          3          0          0          0         32          0
+Unattributed                      42        179          0          0          0          0          0
+Virtual UART                      14         57          0          0          0          0          0
+Total                          21127       8743         26        216         32         36          3
+
+After (build/arty-linux-single-12MHz-1000000-seed6/arty.json)
+Scope                            LUT         FF     RAM32M     RAM64M  RAM128X1S   RAMB36E1   RAMB18E1
+Board UART                        30         46          0          0          0          0          0
+Board top                          0          8          0          0          0          0          0
+DDR3 PHY or top                   71         10          0          0          0          0          0
+DDR3 controller                 3079       2204          0          0          0          0          0
+DDR3 mailbox                     230        368          0          0          0          0          0
+Framed management               1799       1049          0          0          0          0          5
+L1 D-cache                      1084        756          0          0          0          2          2
+L1 I-cache                      1063        680          0          0          0          2          2
+Other SoC logic                  918        739          4          0          0          0          0
+RV64 core                       9023       2644         22          0          0          0          0
+Shared                          3028          1          0          0          0          0          0
+TCM                               22          3          0          0          0          8          0
+Unattributed                      23        154          0          0          0          0          0
+Virtual UART                      14         57          0          0          0          0          0
+Total                          20384       8719         26          0          0         12          9

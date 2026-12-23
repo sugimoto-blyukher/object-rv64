@@ -1,0 +1,12 @@
+Info: 	          SLICE_LUTX:   28533/  32600    87%
+Info: Max frequency for clock 'clocks.clk_out1': 91.99 MHz (PASS at 83.33 MHz)
+Info: Max frequency for clock         'cpu_clk': 52.26 MHz (PASS at 12.00 MHz)
+Info: 2 Hold/min time violations (showing 10 worst paths):
+ERROR: Hold/min time violation for clock 'posedge cpu_clk':
+Info:                          Sink system_on_chip.cached_ddr.cache.data_cache.tag1.0.0.DIADI6
+Info:       hold -0.67 -0.05 Source system_on_chip.cached_ddr.cache.data_cache.tag1.0.0.DIADI6
+Info:                          Sink system_on_chip.cached_ddr.cache.data_cache.tag1.0.0.DIADI9
+Info:       hold -0.67 -0.05 Source system_on_chip.cached_ddr.cache.data_cache.tag1.0.0.DIADI9
+ERROR: Max frequency for clock 'clocks.clk_out1': 72.42 MHz (FAIL at 83.33 MHz)
+Info: Max frequency for clock         'cpu_clk': 43.55 MHz (PASS at 12.00 MHz)
+Info: Max frequency for clock 'clocks.clk_out1': 72.42 MHz (FAIL at 83.33 MHz)

@@ -1,0 +1,17 @@
+{'cycles': 14074, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 14074, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 14074, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 14074, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 14074, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+PASS framed memory, maximum payloads, CRC, exact retry, sequence conflict, halt/resume, reset recovery, ELF hello/echo and ALU benchmark
+{'cycles': 16084, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 16084, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 16084, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 16084, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 16084, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+PASS framed memory, maximum payloads, CRC, exact retry, sequence conflict, halt/resume, reset recovery, ELF hello/echo and ALU benchmark
+PASS Spike 945 ordered commits and 161 memory transactions, seed 0x56434
+PASS Sv39 1 GiB/2 MiB/4 KiB, A/D updates, ASID WARL, SFENCE.VMA, SUM, PMP priority, S-mode fault delegation, U-mode ECALL and split-page fetch fault [1282, 198, 30, 2, 5]
+PASS CLINT MSIP and timer, virtual UART PLIC claim/complete, delegated SSIP [10590, 2107, 2002, 1988, 4]
+PASS walking bits, 90 address probes across 256 MiB and 8 KiB transfer with readback in 95.375 s
+PASS DDR dirty eviction, fence.i, graceful writeback and resume

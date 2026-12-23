@@ -1,0 +1,81 @@
+=== arty_ddr3 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    27457 wires
+    75331 wire bits
+      537 public wires
+    11065 public wire bits
+       21 ports
+       57 port bits
+    31986 cells
+       18   $scopeinfo
+        6   BUFG
+     1147   CARRY4
+        1   DCIRESET
+       16   DSP48E1
+     8567   FDRE
+      176   FDSE
+        4   IBUF
+        1   IDELAYCTRL
+       18   IDELAYE2
+      395   INV
+       16   IOBUF
+        2   IOBUFDS
+       20   ISERDESE2
+     3041   LUT2
+     4181   LUT3
+     2905   LUT4
+     7188   LUT5
+     3812   LUT6
+       57   MUXF7
+       23   MUXF8
+       31   OBUF
+        1   OBUFDS
+       46   OSERDESE2
+        1   PLLE2_ADV
+       32   RAM128X1S
+       26   RAM32M
+      216   RAM64M
+        3   RAMB18E1
+       36   RAMB36E1
+
+arty_ddr3/system_on_chip.cached_ddr.cache.data_cache.way0.0.0
+arty_ddr3/system_on_chip.cached_ddr.cache.data_cache.way1.0.0
+arty_ddr3/system_on_chip.cached_ddr.cache.instructions.way0.0.0
+arty_ddr3/system_on_chip.cached_ddr.cache.instructions.way1.0.0
+arty_ddr3/system_on_chip.management.cached_reply.0.0
+arty_ddr3/system_on_chip.management.last_req.0.0
+arty_ddr3/system_on_chip.management.serial_rx.0.0
+arty_ddr3/system_on_chip.ram.byte_lane[0].bytes.0.0
+arty_ddr3/system_on_chip.ram.byte_lane[0].bytes.0.1
+arty_ddr3/system_on_chip.ram.byte_lane[0].bytes.0.2
+arty_ddr3/system_on_chip.ram.byte_lane[0].bytes.0.3
+arty_ddr3/system_on_chip.ram.byte_lane[1].bytes.0.0
+arty_ddr3/system_on_chip.ram.byte_lane[1].bytes.0.1
+arty_ddr3/system_on_chip.ram.byte_lane[1].bytes.0.2
+arty_ddr3/system_on_chip.ram.byte_lane[1].bytes.0.3
+arty_ddr3/system_on_chip.ram.byte_lane[2].bytes.0.0
+arty_ddr3/system_on_chip.ram.byte_lane[2].bytes.0.1
+arty_ddr3/system_on_chip.ram.byte_lane[2].bytes.0.2
+arty_ddr3/system_on_chip.ram.byte_lane[2].bytes.0.3
+arty_ddr3/system_on_chip.ram.byte_lane[3].bytes.0.0
+arty_ddr3/system_on_chip.ram.byte_lane[3].bytes.0.1
+arty_ddr3/system_on_chip.ram.byte_lane[3].bytes.0.2
+arty_ddr3/system_on_chip.ram.byte_lane[3].bytes.0.3
+arty_ddr3/system_on_chip.ram.byte_lane[4].bytes.0.0
+arty_ddr3/system_on_chip.ram.byte_lane[4].bytes.0.1
+arty_ddr3/system_on_chip.ram.byte_lane[4].bytes.0.2
+arty_ddr3/system_on_chip.ram.byte_lane[4].bytes.0.3
+arty_ddr3/system_on_chip.ram.byte_lane[5].bytes.0.0
+arty_ddr3/system_on_chip.ram.byte_lane[5].bytes.0.1
+arty_ddr3/system_on_chip.ram.byte_lane[5].bytes.0.2
+arty_ddr3/system_on_chip.ram.byte_lane[5].bytes.0.3
+arty_ddr3/system_on_chip.ram.byte_lane[6].bytes.0.0
+arty_ddr3/system_on_chip.ram.byte_lane[6].bytes.0.1
+arty_ddr3/system_on_chip.ram.byte_lane[6].bytes.0.2
+arty_ddr3/system_on_chip.ram.byte_lane[6].bytes.0.3
+arty_ddr3/system_on_chip.ram.byte_lane[7].bytes.0.0
+arty_ddr3/system_on_chip.ram.byte_lane[7].bytes.0.1
+arty_ddr3/system_on_chip.ram.byte_lane[7].bytes.0.2
+arty_ddr3/system_on_chip.ram.byte_lane[7].bytes.0.3

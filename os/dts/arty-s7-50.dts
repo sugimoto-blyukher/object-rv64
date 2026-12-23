@@ -1,0 +1,67 @@
+/dts-v1/;
+/memreserve/ 0x80000000 0x00200000;
+/ {
+    #address-cells = <2>;
+    #size-cells = <2>;
+    compatible = "digilent,arty-s7-50-rv64";
+    model = "Arty S7-50 RV64 SoC";
+
+    chosen {
+        stdout-path = &uart0;
+        bootargs = "console=ttyS0,115200 earlycon";
+    };
+    cpus {
+        #address-cells = <1>;
+        #size-cells = <0>;
+        timebase-frequency = <1000000>;
+        cpu@0 {
+            device_type = "cpu";
+            compatible = "riscv";
+            reg = <0>;
+            status = "okay";
+            riscv,isa = "rv64imac_zicsr_zifencei_zicntr";
+            riscv,isa-base = "rv64i";
+            riscv,isa-extensions = "i", "m", "a", "c", "zicsr", "zifencei", "zicntr";
+            mmu-type = "riscv,sv39";
+            cpu0_intc: interrupt-controller {
+                #interrupt-cells = <1>;
+                #address-cells = <0>;
+                interrupt-controller;
+                compatible = "riscv,cpu-intc";
+            };
+        };
+    };
+    memory@80000000 {
+        device_type = "memory";
+        reg = <0 0x80000000 0 0x10000000>;
+    };
+    soc {
+        #address-cells = <2>;
+        #size-cells = <2>;
+        compatible = "simple-bus";
+        ranges;
+        timer@2000000 {
+            compatible = "sifive,clint0", "riscv,clint0";
+            reg = <0 0x02000000 0 0x10000>;
+            interrupts-extended = <&cpu0_intc 3 &cpu0_intc 7>;
+        };
+        plic: interrupt-controller@c000000 {
+            compatible = "sifive,plic-1.0.0", "riscv,plic0";
+            reg = <0 0x0c000000 0 0x04000000>;
+            interrupts-extended = <&cpu0_intc 11 &cpu0_intc 9>;
+            interrupt-controller;
+            #address-cells = <0>;
+            #interrupt-cells = <1>;
+            riscv,ndev = <1>;
+        };
+        uart0: serial@10000000 {
+            compatible = "ns16550a";
+            reg = <0 0x10000000 0 0x1000>;
+            clock-frequency = <1843200>;
+            reg-shift = <2>;
+            reg-io-width = <4>;
+            interrupt-parent = <&plic>;
+            interrupts = <1>;
+        };
+    };
+};

@@ -1,0 +1,18 @@
+python3 verification/integration.py --sim build/sim-single/Vsoc
+PASS framed memory, maximum payloads, CRC, exact retry, sequence conflict, halt/resume, reset recovery, ELF hello/echo and ALU benchmark
+python3 verification/integration.py --sim build/sim-single-no-fetch-reuse/Vsoc
+PASS framed memory, maximum payloads, CRC, exact retry, sequence conflict, halt/resume, reset recovery, ELF hello/echo and ALU benchmark
+python3 verification/spike_compare.py
+PASS Spike 945 ordered commits and 161 memory transactions, seed 0x56434
+python3 verification/privilege.py
+PASS Sv39 1 GiB/2 MiB/4 KiB, A/D updates, ASID WARL, SFENCE.VMA, SUM, PMP priority, S-mode fault delegation, U-mode ECALL and split-page fetch fault [1282, 198, 30, 2, 5]
+PASS CLINT MSIP and timer, virtual UART PLIC claim/complete, delegated SSIP [10625, 2114, 2009, 1995, 4]
+python3 verification/ddr.py --sim build/sim-linux-single/Vsoc --cache
+PASS 32 KiB TCM bounds, non-aliasing and profile-linked ELF
+PASS walking bits, 90 address probes across 256 MiB and 8 KiB transfer with readback in 35.549 s
+PASS DDR dirty eviction, fence.i, graceful writeback and resume
+PASS framed memory, maximum payloads, CRC, exact retry, sequence conflict, halt/resume, reset recovery, ELF hello/echo and ALU benchmark
+python3 verification/opensbi_probe.py --sim build/sim-linux-single/Vsoc --sbi "build/linux/images/fw_jump.bin"
+PASS OpenSBI FW_JUMP, hart ID, DTB pointer, satp, BASE ECALL and S-mode TIME interrupt
+python3 verification/linux_boot.py --sim build/sim-linux-single/Vsoc --images "build/probe-images/linux-boot-bram" --repeat 1 --until 'SOC-LINUX-INIT PASS' --timeout 1800
+SOC-LINUX-INIT PASSRun 1: console marker after 1111.726 s
