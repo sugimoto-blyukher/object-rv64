@@ -43,10 +43,24 @@ make bitstream PROFILE=ddr-diagnostic FREQ_MHZ=12
 make flash PROFILE=ddr-diagnostic FREQ_MHZ=12 BOARD=arty-s7-50
 python3 verification/ddr.py --port "$PORT"
 make linux-images
-PLACER=static make bitstream PROFILE=linux-single FREQ_MHZ=12 SEED=6
+make bitstream PROFILE=linux-single
+make flash PROFILE=linux-single
 ```
 
-The combined build requires closure on both the 12 MHz CPU and 83.33 MHz DDR controller clocks. See [STATUS.md](STATUS.md) for routed timing and the physical boot result. With a timing-closed combined image programmed, upload the SDK images through the framed UART.
+The cached DDR profile defaults to independent 4 KiB direct-mapped instruction
+and data caches. Each cache supports 2–1024 power-of-two sets, 1 or 2 ways, and
+32 bytes per line. The combined FPGA profile defaults to the 12 MHz CPU clock.
+Cache geometry is included in the simulation and bitstream output directory names.
+
+```sh
+# Original 8 KiB two-way geometry for both caches
+make test-ddr test-ddr-privilege PROFILE=linux-single ICACHE_WAYS=2 DCACHE_WAYS=2
+
+# Asymmetric geometry with 64 instruction sets and 256 data sets
+make test-ddr test-ddr-privilege PROFILE=linux-single ICACHE_SETS=64 ICACHE_WAYS=2 DCACHE_SETS=256
+```
+
+The combined build uses static placement with seed 6 and requires closure on both the 12 MHz CPU and 83.33 MHz DDR controller clocks. The flash target requires a completed timing check and bitstream assembly. See [STATUS.md](STATUS.md) for routed timing and the physical boot result. With a timing-closed combined image programmed, upload the SDK images through the framed UART.
 
 ```sh
 ./socctl --port "$PORT" boot-linux \
@@ -55,6 +69,6 @@ The combined build requires closure on both the 12 MHz CPU and 83.33 MHz DDR con
     --dtb build/linux/images/board.dtb
 ```
 
-The DDR test overwrites scratch locations across the entire DDR address range. It probes walking bits and address aliases and checks a block transfer. Linux image builds pin Buildroot 2025.02.1, Linux 6.12.10, and OpenSBI 1.6 by archive SHA-256. The pinned DDR sources are retrieved into `build/vendor`. Original RTL uses an independently reset, single-outstanding mailbox between the management/CPU and DDR clock domains. The Linux boot runner in `verification/linux_boot.py` reports upload and shell timing separately.
+The DDR test overwrites scratch locations across the entire DDR address range. It probes walking bits and address aliases and checks a block transfer. Use `--cache` with the cached CPU image to also exercise 256 KiB of CPU reads and writes, dirty eviction, FENCE.I, and graceful HALT/RESUME. Linux image builds pin Buildroot 2025.02.1, Linux 6.12.10, and OpenSBI 1.6 by archive SHA-256. The pinned DDR sources are retrieved into `build/vendor`. Original RTL uses an independently reset, single-outstanding mailbox between the management/CPU and DDR clock domains. The Linux boot runner in `verification/linux_boot.py` reports upload and shell timing separately. Run it with `--port "$PORT" --baud 1000000 --repeat 1 --timeout 1200` to verify the BusyBox shell and HALT/RESUME on the board.
 
 The SDK writes `build/linux/images/fw_jump.bin`, `Image`, and `board.dtb`. The kernel embeds `build/linux/buildroot/images/rootfs.cpio` without gzip compression. Run `make test-busybox PROFILE=linux-single` to exercise the generated userspace on the simulated SoC. Set `SBI` and `LINUX_PROBE_IMAGES` to select the optional firmware and freestanding Linux probes included in `make test`.

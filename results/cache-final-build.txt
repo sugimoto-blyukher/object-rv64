@@ -1,0 +1,24 @@
+$ make bitstream PROFILE=linux-single
+OPENXC7="/opt/openxc7/current" SEED="6" BAUD="1000000" FETCH_REUSE="1" PROFILE="linux-single" REGISTER_WRITEBACK="0" FREQ_MHZ="12" ICACHE_SETS=128 ICACHE_WAYS=1 DCACHE_SETS=128 DCACHE_WAYS=1 bash rtl/board/build.sh "build/arty-linux-single-12MHz-1000000-seed6-i128x1-d128x1"
+Added 2 RAMB36 width entries to build/arty-linux-single-12MHz-1000000-seed6-i128x1-d128x1/arty.sp7-db/segbits_bram_l.db
+Added 2 RAMB36 width entries to build/arty-linux-single-12MHz-1000000-seed6-i128x1-d128x1/arty.sp7-db/segbits_bram_r.db
+
+[Final nextpnr result]
+339:Info: 	          SLICE_LUTX:   26247/  32600    80%
+3001:Info: Max frequency for clock 'clocks.clk_out1': 139.04 MHz (PASS at 83.33 MHz)
+3002:Info: Max frequency for clock         'cpu_clk': 52.20 MHz (PASS at 12.00 MHz)
+4276:Info: Max frequency for clock 'clocks.clk_out1': 119.95 MHz (PASS at 83.33 MHz)
+4277:Info: Max frequency for clock         'cpu_clk': 44.04 MHz (PASS at 12.00 MHz)
+4507:Info: Max frequency for clock 'clocks.clk_out1': 119.95 MHz (PASS at 83.33 MHz)
+4508:Info: Max frequency for clock         'cpu_clk': 44.04 MHz (PASS at 12.00 MHz)
+4542:Info: Max frequency for clock 'clocks.clk_out1': 119.95 MHz (PASS at 83.33 MHz)
+4543:Info: Max frequency for clock         'cpu_clk': 44.04 MHz (PASS at 12.00 MHz)
+4550:3 warnings, 0 errors
+
+[Image and configuration-frame SHA-256]
+f5637e056a6b4fe27bcb309cdb91a079331f3e17365879e7f4626f110e8d957a  build/arty-linux-single-12MHz-1000000-seed6-i128x1-d128x1/arty.bit
+c18097f69dcc2e720fce32bb6e47913e0e89b5a13ac629a38233bd04ae7098ed  build/arty-linux-single-12MHz-1000000-seed6-i128x1-d128x1/arty.frames
+0613367ec13d838694b66e913071155d885f7002306ed745916d0f0dabfe92b6  build/linux/images/fw_jump.bin
+1a3d7c629331bb6ef135702fde40b904cc32b7091705964cf6138b0c9466c73b  build/linux/images/Image
+c40e32c776e433505fe2450db290a9b7135ff4b73c92c2d55bfc00f82dc068ce  build/linux/images/board.dtb
+The rebuilt FASM, configuration frames, and bitstream payload match the programmed image.

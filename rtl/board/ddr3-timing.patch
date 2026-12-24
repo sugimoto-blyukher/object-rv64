@@ -1,0 +1,267 @@
+--- a/ddr3_controller.v
++++ b/ddr3_controller.v
+@@ -451,7 +451,7 @@
+     reg prev_write_level_feedback = 1;
+     reg[wb_data_bits-1:0] read_data_store = 0;
+     reg[127:0] write_pattern = 0;
+-    (* mark_debug = "true" *) reg[$clog2(64):0] data_start_index[LANES-1:0];       
++    (* mark_debug = "true" *) reg[2:0] data_start_byte[LANES-1:0];       
+     reg[4:0] odelay_data_cntvaluein[LANES-1:0]; 
+     reg[4:0] odelay_dqs_cntvaluein[LANES-1:0];
+     reg[4:0] idelay_data_cntvaluein[LANES-1:0];
+@@ -859,7 +859,7 @@
+                         stage2_data_unaligned[((DQ_BITS*LANES)*5 + 8*index) +: 8], stage2_data_unaligned[((DQ_BITS*LANES)*4 + 8*index) +: 8], 
+                         stage2_data_unaligned[((DQ_BITS*LANES)*3 + 8*index) +: 8], stage2_data_unaligned[((DQ_BITS*LANES)*2 + 8*index) +: 8],
+                         stage2_data_unaligned[((DQ_BITS*LANES)*1 + 8*index) +: 8], stage2_data_unaligned[((DQ_BITS*LANES)*0 + 8*index) +: 8] }
+-                        << data_start_index[index]) | unaligned_data[index];
++                        << {data_start_byte[index],3'b000}) | unaligned_data[index];
+ 
+                 {unaligned_dm[index], {
+                 stage2_dm[0][LANES*7 + index], stage2_dm[0][LANES*6 + index], 
+@@ -870,7 +870,7 @@
+                         stage2_dm_unaligned[LANES*5 + index], stage2_dm_unaligned[LANES*4 + index], 
+                         stage2_dm_unaligned[LANES*3 + index], stage2_dm_unaligned[LANES*2 + index],
+                         stage2_dm_unaligned[LANES*1 + index], stage2_dm_unaligned[LANES*0 + index] }
+-                        << (data_start_index[index]>>3)) | unaligned_dm[index];
++                        << data_start_byte[index]) | unaligned_dm[index];
+                 /* verilator lint_on WIDTH */
+             end
+             for (integer index = 0; index < STAGE2_DATA_DEPTH-1; index = index+1) begin
+@@ -906,6 +906,29 @@
+     //                          tWR (after data burst)
+     //note: all delays after write counts only after the data burst (except for write-to-write tCCD)
+     //
++    reg anticipate_precharge, anticipate_activate;
++    reg stage2_issued_read, stage2_issued_write;
++    reg stage1_row_ready, stage1_read_ready, stage1_write_ready;
++    // Compare the row and counter values locally in each bank before
++    // selecting the request bank. The bank address selects single-bit
++    // predicates instead of wide scoreboards.
++    localparam BANK_COUNT = 1 << BA_BITS;
++    (* keep *) wire [BANK_COUNT-1:0] stage1_match, stage2_match, anticipate_precharge_bank;
++    (* keep *) wire [BANK_COUNT-1:0] stage2_precharge_bank, activate_bank;
++    wire [BANK_COUNT-1:0] read_ready_now, write_ready_now, read_ready_soon, write_ready_soon;
++    for (genvar bank = 0; bank < BANK_COUNT; bank = bank + 1) begin: bank_lookup
++        assign stage1_match[bank] = bank_status_q[bank] && bank_active_row_q[bank] == stage1_row;
++        assign stage2_match[bank] = bank_status_q[bank] && bank_active_row_q[bank] == stage2_row;
++        assign anticipate_precharge_bank[bank] = bank_status_q[bank] &&
++            bank_active_row_q[bank] != stage1_next_row && delay_before_precharge_counter_q[bank] == 0;
++        assign stage2_precharge_bank[bank] = bank_status_q[bank] &&
++            bank_active_row_q[bank] != stage2_row && delay_before_precharge_counter_q[bank] == 0;
++        assign activate_bank[bank] = !bank_status_q[bank] && delay_before_activate_counter_q[bank] == 0;
++        assign read_ready_now[bank] = delay_before_read_counter_q[bank] == 0;
++        assign write_ready_now[bank] = delay_before_write_counter_q[bank] == 0;
++        assign read_ready_soon[bank] = delay_before_read_counter_q[bank] <= 1;
++        assign write_ready_soon[bank] = delay_before_write_counter_q[bank] <= 1;
++    end
+     //Pipeline Stages:
+     //  wishbone inputs --> stage1 --> stage2 --> cmd
+     always @* begin
+@@ -914,6 +937,8 @@
+         cmd_reset_n = instruction[RESET_N];
+         stage1_stall = 1'b0;
+         stage2_stall = 1'b0;
++        stage2_issued_read = 0;
++        stage2_issued_write = 0;
+         stage2_update = 1'b1; //always update stage 2 UNLESS it has a pending request (stage2_pending high)
+         o_wb_stall_d = 1'b0; //wb_stall going high is determined on stage 1 (higher priority), wb_stall going low is determined at stage2 (lower priority)
+         precharge_slot_busy = 0; //flag that determines if stage 2 is issuing precharge (thus stage 1 cannot issue precharge)
+@@ -953,9 +978,10 @@
+             stage2_update = 0;
+ 
+             //right row is already active so go straight to read/write
+-            if(bank_status_q[stage2_bank] &&  bank_active_row_q[stage2_bank] == stage2_row) begin //read/write operation
++            if(stage2_match[stage2_bank]) begin //read/write operation
+                 //write request
+-                if(stage2_we && delay_before_write_counter_q[stage2_bank] == 0) begin       
++                if(stage2_we && write_ready_now[stage2_bank]) begin
++                    stage2_issued_write = 1;       
+                     stage2_stall = 0;
+                     stage2_update = 1;
+                     cmd_odt = 1'b1;
+@@ -1007,7 +1033,8 @@
+                 end
+                 
+                 //read request
+-                else if(!stage2_we && delay_before_read_counter_q[stage2_bank]==0) begin     
++                else if(!stage2_we && read_ready_now[stage2_bank]) begin
++                    stage2_issued_read = 1;     
+                     stage2_stall = 0;
+                     stage2_update = 1;
+                     cmd_odt = 1'b0;
+@@ -1039,7 +1066,7 @@
+             end
+             
+             //bank is idle so activate it
+-            else if(!bank_status_q[stage2_bank] && delay_before_activate_counter_q[stage2_bank] == 0) begin 
++            else if(activate_bank[stage2_bank]) begin 
+                 activate_slot_busy = 1'b1;
+                 delay_before_precharge_counter_d[stage2_bank] = ACTIVATE_TO_PRECHARGE_DELAY;
+                 //set-up delay before read and write
+@@ -1056,7 +1083,7 @@
+                 bank_active_row_d[stage2_bank] = stage2_row;
+             end
+             //bank is not idle but wrong row is activated so do precharge
+-            else if(bank_status_q[stage2_bank] &&  bank_active_row_q[stage2_bank] != stage2_row &&  delay_before_precharge_counter_q[stage2_bank] ==0) begin       
++            else if(stage2_precharge_bank[stage2_bank]) begin       
+                 precharge_slot_busy = 1'b1;
+                 //set-up delay before activate
+                 delay_before_activate_counter_d[stage2_bank] = PRECHARGE_TO_ACTIVATE_DELAY;
+@@ -1067,6 +1094,26 @@
+             end
+         end //end of stage 2 pending
+ 
++        // Use the current scoreboard for the stall query. A delay of one
++        // expires at the next edge. Forward stage 2 effects to this bank.
++        stage1_row_ready = stage1_match[stage1_bank];
++        stage1_read_ready = read_ready_soon[stage1_bank];
++        stage1_write_ready = write_ready_soon[stage1_bank];
++        if (stage2_issued_write) stage1_read_ready = (WRITE_TO_READ_DELAY + 1) == 0;
++        if (stage2_issued_read) stage1_write_ready = (READ_TO_WRITE_DELAY + 1) == 0;
++        if (stage1_bank == stage2_bank) begin
++            if (stage2_issued_write) stage1_write_ready = WRITE_TO_WRITE_DELAY == 0;
++            else if (stage2_issued_read) stage1_read_ready = READ_TO_READ_DELAY == 0;
++            else if (precharge_slot_busy) stage1_row_ready = 0;
++            else if (activate_slot_busy) begin
++                stage1_row_ready = stage1_row == stage2_row;
++                stage1_read_ready = stage1_read_ready && (ACTIVATE_TO_READ_DELAY == 0);
++                stage1_write_ready = stage1_write_ready && (ACTIVATE_TO_WRITE_DELAY == 0);
++            end
++        end
++        anticipate_precharge = 0;
++        anticipate_activate = 0;
++
+         //pending request on stage 1
+         if(stage1_pending && !((stage1_next_bank == stage2_bank) && stage2_pending)) begin
+             //stage 1 will mainly be for anticipation, but it can also handle
+@@ -1079,15 +1126,16 @@
+             //Unless we are near the third to the last column, stage 1 will
+             //issue Activate and Precharge on the CURRENT bank. Else, stage
+             //1 will issue Activate and Precharge for the NEXT bank
+-            if(bank_status_q[stage1_next_bank] &&  bank_active_row_q[stage1_next_bank] != stage1_next_row && delay_before_precharge_counter_q[stage1_next_bank] ==0 && !precharge_slot_busy) begin    
++            if(anticipate_precharge_bank[stage1_next_bank] && !precharge_slot_busy) begin    
+                 //set-up delay before read and write
+                  delay_before_activate_counter_d[stage1_next_bank] = PRECHARGE_TO_ACTIVATE_DELAY;
+                 cmd_d[PRECHARGE_SLOT] = {1'b0, CMD_PRE[2:0], cmd_odt, cmd_ck_en, cmd_reset_n, stage1_next_bank, { {{ROW_BITS-32'd11}{1'b0}} , 1'b0 , stage1_next_row[9:0] } };
+-                bank_status_d[stage1_next_bank] = 1'b0; 
++                bank_status_d[stage1_next_bank] = 1'b0;
++                anticipate_precharge = 1; 
+             end //end of anticipate precharge
+             
+             //anticipated bank is idle so do activate
+-            else if(!bank_status_q[stage1_next_bank] && delay_before_activate_counter_q[stage1_next_bank] == 0 && !activate_slot_busy) begin 
++            else if(activate_bank[stage1_next_bank] && !activate_slot_busy) begin 
+                 delay_before_precharge_counter_d[stage1_next_bank] = ACTIVATE_TO_PRECHARGE_DELAY;
+                 //set-up delay before read and write
+                 if(delay_before_read_counter_d[stage1_next_bank] <= ACTIVATE_TO_READ_DELAY) begin
+@@ -1099,42 +1147,35 @@
+                 cmd_d[ACTIVATE_SLOT] = {1'b0, CMD_ACT[2:0] , cmd_odt, cmd_ck_en, cmd_reset_n, stage1_next_bank , stage1_next_row};
+                 bank_status_d[stage1_next_bank] = 1'b1;
+                 bank_active_row_d[stage1_next_bank] = stage1_next_row;
++                anticipate_activate = 1;
+             end //end of anticipate activate
+             
+         end //end of stage1 anticipate
+ 
+-        // control stage 1 stall
+-        if(stage1_pending) begin //raise stall only if stage2 will still be busy next clock
+-            // Stage1 bank and row will determine if transaction will be
+-            // stalled (bank is idle OR wrong row is active). 
+-            if(!bank_status_d[stage1_bank] || (bank_status_d[stage1_bank] && bank_active_row_d[stage1_bank] != stage1_row)) begin 
+-                stage1_stall = 1;
+-            end
+-            else if(!stage1_we && delay_before_read_counter_d[stage1_bank] != 0) begin
+-                stage1_stall = 1;
+-            end
+-            else if(stage1_we && delay_before_write_counter_d[stage1_bank] != 0) begin
+-                stage1_stall = 1;
+-            end
+-            //different request type will need a delay of more than 1 clk cycle so stall the pipeline 
+-            //if(stage1_we != stage2_we) begin
+-            //    stage1_stall = 1;
+-            //end
+-        end
+-
+-        //control stage 2 stall
+-        if(stage2_pending) begin
+-            //control stage2 stall in advance
+-            if(bank_status_d[stage2_bank] &&  bank_active_row_d[stage2_bank] == stage2_row) begin //read/write operation
+-                //write request
+-                if(stage2_we && delay_before_write_counter_d[stage2_bank] == 0) begin //if counter is 1 now, then next clock it will be zero thus lower stall at next cycle too      
+-                    stage2_stall = 0; //to low stall next stage, but not yet at this stage
+-                end
+-                //read request
+-                else if(!stage2_we && delay_before_read_counter_d[stage2_bank]==0) begin //if counter is 1 now, then next clock it will be zero thus lower stall at next cycle too      
+-                    stage2_stall = 0;
++        if (stage1_pending) begin
++            if (stage1_next_bank == stage1_bank) begin
++                if (anticipate_precharge) stage1_row_ready = 0;
++                else if (anticipate_activate) begin
++                    stage1_row_ready = stage1_row == stage1_next_row;
++                    stage1_read_ready = stage1_read_ready && (ACTIVATE_TO_READ_DELAY == 0);
++                    stage1_write_ready = stage1_write_ready && (ACTIVATE_TO_WRITE_DELAY == 0);
+                 end
+             end
++            stage1_stall = !stage1_row_ready ||
++                !(stage1_we ? stage1_write_ready : stage1_read_ready);
++        end
++
++        // Anticipation cannot change the pending stage 2 bank. Immediate
++        // transfers already cleared stall. Qualify the one-cycle lookahead
++        // directly from the current counters and any activation just issued.
++        if (stage2_pending && stage2_stall) begin
++            if (activate_slot_busy)
++                stage2_stall = stage2_we ?
++                    (ACTIVATE_TO_WRITE_DELAY != 0 || !write_ready_soon[stage2_bank]) :
++                    (ACTIVATE_TO_READ_DELAY != 0 || !read_ready_soon[stage2_bank]);
++            else if (stage2_match[stage2_bank])
++                stage2_stall = stage2_we ? !write_ready_soon[stage2_bank] :
++                                           !read_ready_soon[stage2_bank];
+         end
+ 
+         // control logic for stall
+@@ -1321,7 +1362,7 @@
+             already_finished_calibration <= 0;
+             for (integer index = 0; index < LANES; index = index + 1) begin
+                 added_read_pipe[index] <= 0;
+-                data_start_index[index] <= 0;
++                data_start_byte[index] <= 0;
+                 odelay_data_cntvaluein[index] <= DATA_INITIAL_ODELAY_TAP[4:0];
+                 odelay_dqs_cntvaluein[index] <= DQS_INITIAL_ODELAY_TAP[4:0];
+                 idelay_data_cntvaluein[index] <= DATA_INITIAL_IDELAY_TAP[4:0];
+@@ -1575,7 +1616,7 @@
+                          read_data_store <= o_wb_data;
+                          calib_stb <= 0;
+                          state_calibrate <= ANALYZE_DATA;
+-                         data_start_index[lane] <= 0;
++                         data_start_byte[lane] <= 0;
+                          // Possible Patterns (strong autocorrel stat)
+                          //0x80dbcfd275f12c3d   
+                          //0x9177298cd0ad51c1
+@@ -1587,7 +1628,7 @@
+                             calib_stb <= 0;
+                       end
+                  
+-        ANALYZE_DATA: if(write_pattern[data_start_index[lane] +: 64] == {read_data_store[((DQ_BITS*LANES)*7 + 8*lane) +: 8], read_data_store[((DQ_BITS*LANES)*6 + 8*lane) +: 8],
++        ANALYZE_DATA: if(write_pattern[{data_start_byte[lane],3'b000} +: 64] == {read_data_store[((DQ_BITS*LANES)*7 + 8*lane) +: 8], read_data_store[((DQ_BITS*LANES)*6 + 8*lane) +: 8],
+                         read_data_store[((DQ_BITS*LANES)*5 + 8*lane) +: 8], read_data_store[((DQ_BITS*LANES)*4 + 8*lane) +: 8], read_data_store[((DQ_BITS*LANES)*3 + 8*lane) +: 8],
+                         read_data_store[((DQ_BITS*LANES)*2 + 8*lane) +: 8],read_data_store[((DQ_BITS*LANES)*1 + 8*lane) +: 8],read_data_store[((DQ_BITS*LANES)*0 + 8*lane) +: 8] }) begin   
+                             /* verilator lint_off WIDTH */
+@@ -1597,13 +1638,13 @@
+                             end        
+                             else begin
+                                 lane <= lane + 1;
+-                                data_start_index[lane+1] <= 0;
++                                data_start_byte[lane+1] <= 0;
+                             end
+                       end 
+                       else begin
+-                            data_start_index[lane] <= data_start_index[lane] + 8;
+-                            if(data_start_index[lane] == 56) begin //reached the end but no byte in write-pattern matches the data read, issue might be reading at wrong DQS toggle 
+-                                data_start_index[lane] <= 0;        //so we need to recalibrate the bitslip
++                            data_start_byte[lane] <= data_start_byte[lane] + 1'b1;
++                            if(data_start_byte[lane] == 3'd7) begin //reached the end but no byte in write-pattern matches the data read, issue might be reading at wrong DQS toggle 
++                                data_start_byte[lane] <= 0;        //so we need to recalibrate the bitslip
+                                 start_index_check <= 0;
+                                 state_calibrate <= CHECK_STARTING_DATA;
+                             end

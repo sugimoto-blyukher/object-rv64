@@ -67,9 +67,9 @@ def read_range(link, address, size):
     return link.request(Op.READ_MEM, struct.pack("<QH", address, size))
 
 
-def finish(link, expected):
+def finish(link, expected, timeout=3):
     console = bytearray()
-    deadline = time.monotonic() + 3
+    deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         if not link.events:
             link.receive()

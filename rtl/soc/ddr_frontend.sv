@@ -1,4 +1,9 @@
-module ddr_frontend (
+module ddr_frontend #(
+    parameter integer ICACHE_SETS = 128,
+    parameter integer ICACHE_WAYS = 1,
+    parameter integer DCACHE_SETS = 128,
+    parameter integer DCACHE_WAYS = 1
+) (
     input logic clk, reset, discard,
     input logic halt, idle_core, fence,
     output logic fence_done, fence_error, quiescent,
@@ -39,14 +44,14 @@ module ddr_frontend (
     assign mem_wdata = d_wdata;
     assign mem_mask = i_req ? 8'hff : d_mask;
 
-    ddr_cache #(.WRITABLE(0)) instructions (
+    ddr_cache #(.WRITABLE(0),.SETS(ICACHE_SETS),.WAYS(ICACHE_WAYS)) instructions (
         .clk,.reset,.invalidate(invalidate_i),.request(request && fetch),.store(1'b0),
         .address(addr),.write_data(64'b0),.mask(8'b0),.busy(i_busy),
         .response(i_resp),.error(i_err),.data(i_data),.flush(1'b0),.flush_done(),.flush_error(),
         .mem_req(i_req),.mem_write(),.mem_addr(i_addr),.mem_wdata(),.mem_mask(),
         .mem_resp(mem_resp && instruction_mem),.mem_err,.mem_data
     );
-    ddr_cache data_cache (
+    ddr_cache #(.SETS(DCACHE_SETS),.WAYS(DCACHE_WAYS)) data_cache (
         .clk,.reset,.invalidate(discard),.request(request && !fetch),.store(write_valid),
         .address(addr),.write_data(wdata),.mask,.busy(d_busy),.response(d_resp),.error(d_err),
         .data(d_data),.flush(flush_start),.flush_done,.flush_error,

@@ -1,29 +1,46 @@
 SHELL := /bin/bash
 .DELETE_ON_ERROR:
 PROFILE ?= single
-FREQ_MHZ ?= 100
+DDR_PROFILES := linux-single linux-uncached ddr-diagnostic
+FREQ_MHZ ?= $(if $(filter $(DDR_PROFILES),$(PROFILE)),12,100)
 BAUD ?= 1000000
-SEED ?= 1
+SEED ?= $(if $(filter linux-single,$(PROFILE)),6,1)
 OPENXC7 ?= /opt/openxc7/current
+ICACHE_SETS ?= 128
+ICACHE_WAYS ?= 1
+DCACHE_SETS ?= 128
+DCACHE_WAYS ?= 1
+CACHE_ARGS := ICACHE_SETS=$(ICACHE_SETS) ICACHE_WAYS=$(ICACHE_WAYS) DCACHE_SETS=$(DCACHE_SETS) DCACHE_WAYS=$(DCACHE_WAYS)
+CACHE_CONFIG := i$(ICACHE_SETS)x$(ICACHE_WAYS)-d$(DCACHE_SETS)x$(DCACHE_WAYS)
 XTOOLS ?= riscv64-linux-gnu-
 PYTHON ?= python3
 RVFLAGS := -march=rv64imac_zicsr_zifencei -mabi=lp64
 RTL := $(wildcard rtl/core/*.sv rtl/host/*.sv rtl/soc/*.sv)
-SIM := build/sim-$(PROFILE)/Vsoc
 SUPERVISOR := $(if $(filter privileged linux-single linux-uncached,$(PROFILE)),1,0)
 REGISTER_WRITEBACK := $(if $(filter single-writeback,$(PROFILE)),1,0)
 SIM_CACHES := $(if $(filter linux-uncached,$(PROFILE)),0,1)
 SIM_DDR := $(if $(filter linux-single linux-uncached,$(PROFILE)),1,0)
 FETCH_REUSE := $(if $(filter single-no-fetch-reuse,$(PROFILE)),0,1)
+SIM := build/sim-$(PROFILE)$(if $(filter 1,$(SIM_DDR)),-$(CACHE_CONFIG))/Vsoc
 BOARD ?= arty-s7-50
-BOARD_OUT := build/arty-$(PROFILE)-$(FREQ_MHZ)MHz-$(BAUD)-seed$(SEED)
+BOARD_OUT := build/arty-$(PROFILE)-$(FREQ_MHZ)MHz-$(BAUD)-seed$(SEED)$(if $(filter $(DDR_PROFILES),$(PROFILE)),-$(CACHE_CONFIG))
 
-.PHONY: all check-tools sim test bitstream flash linux-images
+.PHONY: all check-tools check-cache sim test bitstream flash linux-images
 all: sim
 check-tools:
 	@for t in yosys verilator nextpnr-xilinx fasm2frames xc7frames2bit spike veryl openFPGALoader dtc $(XTOOLS)as $(XTOOLS)ld $(XTOOLS)gcc; do command -v $$t || printf 'missing: %s\n' "$$t"; done
 	@$(PYTHON) -c 'import serial, elftools; print("serial and ELF dependencies available")' || true
 	@ls -l /dev/serial/by-id 2>/dev/null || true
+
+check-cache:
+	@for sets in "$(ICACHE_SETS)" "$(DCACHE_SETS)"; do \
+	    case "$$sets" in 2|4|8|16|32|64|128|256|512|1024) ;; \
+	        *) echo 'Cache sets must be powers of two from 2 to 1024.' >&2; exit 1 ;; esac; \
+	done
+	@for ways in "$(ICACHE_WAYS)" "$(DCACHE_WAYS)"; do \
+	    case "$$ways" in 1|2) ;; \
+	        *) echo 'Cache ways must be 1 or 2.' >&2; exit 1 ;; esac; \
+	done
 
 build:
 	mkdir -p $@
@@ -38,8 +55,8 @@ build/boot.hex: build/boot.bin
 build/%.elf: build/%.o build/crt0.o firmware/tcm.ld
 	$(XTOOLS)ld -m elf64lriscv -T firmware/tcm.ld -o $@ build/crt0.o $<
 
-$(SIM): $(RTL) verification/sim.cpp build/boot.hex
-	verilator --cc --exe --build --assert -j 4 --top-module soc -GFETCH_REUSE=$(FETCH_REUSE) -GSUPERVISOR=$(SUPERVISOR) -GHAS_DDR=$(SIM_DDR) -GENABLE_CACHES=$(SIM_CACHES) -GREGISTER_WRITEBACK=$(REGISTER_WRITEBACK) -Wno-WIDTHTRUNC -Wno-WIDTHEXPAND --Mdir $(dir $@) $(RTL) $(abspath verification/sim.cpp)
+$(SIM): $(RTL) verification/sim.cpp build/boot.hex | check-cache
+	verilator --cc --exe --build --assert -j 4 --top-module soc -GFETCH_REUSE=$(FETCH_REUSE) -GSUPERVISOR=$(SUPERVISOR) -GHAS_DDR=$(SIM_DDR) -GENABLE_CACHES=$(SIM_CACHES) -GREGISTER_WRITEBACK=$(REGISTER_WRITEBACK) $(if $(filter 1,$(SIM_DDR)),$(addprefix -G,$(CACHE_ARGS))) -Wno-WIDTHTRUNC -Wno-WIDTHEXPAND --Mdir $(dir $@) $(RTL) $(abspath verification/sim.cpp)
 ifeq ($(SIM_DDR),1)
 sim: test-ddr
 else
@@ -51,7 +68,7 @@ test: sim
 	$(MAKE) sim PROFILE=single-no-fetch-reuse
 	$(PYTHON) verification/spike_compare.py
 	$(MAKE) test-privilege PROFILE=privileged
-	$(MAKE) test-ddr PROFILE=linux-single
+	$(MAKE) test-ddr test-ddr-privilege PROFILE=linux-single
 	$(MAKE) test-linux-protocol PROFILE=linux-single
 
 	@if test -s "$(SBI)"; then $(MAKE) test-opensbi PROFILE=linux-single; \
@@ -59,13 +76,14 @@ test: sim
 	@if test -s "$(LINUX_PROBE_IMAGES)/Image"; then $(MAKE) test-linux-probe PROFILE=linux-single; \
 	else printf '%s\n' 'Linux probe requires a kernel with the freestanding PID 1 image.'; fi
 
-bitstream: build/boot.hex
+bitstream: build/boot.hex | check-cache
 	@test "$(PROFILE)" = single -o "$(PROFILE)" = single-no-fetch-reuse -o "$(PROFILE)" = linux-single -o "$(PROFILE)" = ddr-diagnostic -o "$(PROFILE)" = single-writeback -o "$(PROFILE)" = linux-uncached
 	@test "$(FREQ_MHZ)" = 100 -o "$(FREQ_MHZ)" = 12
-	OPENXC7="$(OPENXC7)" SEED="$(SEED)" BAUD="$(BAUD)" FETCH_REUSE="$(FETCH_REUSE)" PROFILE="$(PROFILE)" REGISTER_WRITEBACK="$(REGISTER_WRITEBACK)" FREQ_MHZ="$(FREQ_MHZ)" bash rtl/board/build.sh "$(BOARD_OUT)"
-flash:
+	OPENXC7="$(OPENXC7)" SEED="$(SEED)" BAUD="$(BAUD)" FETCH_REUSE="$(FETCH_REUSE)" PROFILE="$(PROFILE)" REGISTER_WRITEBACK="$(REGISTER_WRITEBACK)" FREQ_MHZ="$(FREQ_MHZ)" $(CACHE_ARGS) bash rtl/board/build.sh "$(BOARD_OUT)"
+flash: check-cache
 	@test "$(BOARD)" = arty-s7-50
-	@test -s "$(BOARD_OUT)/arty.bit"
+	@test -f "$(BOARD_OUT)/timing-passed" -a -s "$(BOARD_OUT)/arty.bit" || \
+	    { echo 'No timing-closed bitstream in $(BOARD_OUT).' >&2; exit 1; }
 	@set -o pipefail; { openFPGALoader --detect -b arty_s7_50 | tee "$(BOARD_OUT)/jtag.log"; } && rg -q 'idcode 0x0?362f093' "$(BOARD_OUT)/jtag.log"
 	openFPGALoader -b arty_s7_50 "$(BOARD_OUT)/arty.bit"
 
@@ -81,9 +99,16 @@ build/int-%.o: verification/%.S | build
 build/int-%.elf: build/int-%.o firmware/tcm.ld
 	$(XTOOLS)ld -m elf64lriscv -T firmware/tcm.ld -o $@ $<
 
-.PHONY: test-privilege
+.PHONY: test-privilege test-ddr-privilege
 test-privilege: $(SIM) build/int-privilege.elf build/int-interrupts.elf
-	$(PYTHON) verification/privilege.py
+	$(PYTHON) verification/privilege.py --sim $(SIM)
+
+build/int-privilege-ddr.o: verification/privilege.S | build
+	$(XTOOLS)as $(RVFLAGS) --defsym DDR_PAGE_TABLES=1 -o $@ $<
+build/int-privilege-ddr.elf: build/int-privilege-ddr.o firmware/tcm.ld
+	$(XTOOLS)ld -m elf64lriscv --defsym=__tcm_bytes=32768 -T firmware/tcm.ld -o $@ $<
+test-ddr-privilege: $(SIM) build/int-privilege-ddr.elf build/int-interrupts.elf
+	$(PYTHON) verification/privilege.py --sim $(SIM) --ddr-page-tables
 
 build/linux-tcm/%.elf: build/%.o build/crt0.o firmware/tcm.ld
 	mkdir -p $(dir $@)

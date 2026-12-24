@@ -33,6 +33,8 @@ _start:
     li t0, 0x0c002000
     li t1, 2
     sw t1, (t0)
+    li t0, 0x0c002080
+    sw t1, (t0)             # also expose the pending source as SEIP
     li t1, 1
     sw t1, 4(s3)            # RX IRQ from the byte staged by the host
 3:  beqz s5, 3b
@@ -70,6 +72,11 @@ m_irq:
     beq s6, t0, msip
     li t0, 7
     beq s6, t0, timer
+    li t1, 32               # SBI timer-style read/modify/write of STIP
+    csrrs t0, mip, t1
+    andi t0, t0, 512
+    beqz t0, fail           # CSR read includes the hardware SEIP level
+    csrc mip, t1
     lw t0, (s4)             # claim UART source 1
     li t1, 1
     bne t0, t1, fail
@@ -79,6 +86,14 @@ m_irq:
     sw zero, 4(s3)
     li t0, 1
     sw t0, (s4)             # complete UART interrupt
+    csrr t0, mip
+    andi t0, t0, 512
+    bnez t0, fail           # unrelated CSR writes must not latch hardware SEIP
+    li t1, 512
+    csrs mip, t1
+    csrrc t0, mip, t1
+    andi t0, t0, 512
+    beqz t0, fail           # M-mode can still set and clear software SEIP
     j m_return
 timer:
     li t0, -1

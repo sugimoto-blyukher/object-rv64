@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from host.socctl import DDR, Link, Op, load_elf, start
+from host.socctl import DDR, PERF, Link, Op, load_elf, start
 from integration import SimPort, finish, read_range, reject
 
 parser = argparse.ArgumentParser()
@@ -52,9 +52,14 @@ try:
     rng = random.Random(0xD3A750)
     base, end = DDR
     start_time = time.monotonic()
+    patterns = {}
     for bit in range(64):
         word = (1 << bit).to_bytes(8, "little")
-        link.upload(base + bit*8, word + bytes(x ^ 255 for x in word))
+        patterns[base + bit*16] = word + bytes(x ^ 255 for x in word)
+    for site, word in patterns.items():
+        link.upload(site, word)
+    for site, word in patterns.items():
+        assert read_range(link, site, len(word)) == word, hex(site)
     sites = [base] + [base + (1 << i) for i in range(4, 28)] + [end - 16]
     sites += [base + rng.randrange((end-base)//1024)*1024 for _ in range(64)]
     samples = {site: rng.randbytes(16) for site in sites}
@@ -66,12 +71,13 @@ try:
     print(f"PASS walking bits, {len(samples)} address probes across 256 MiB and 8 KiB transfer with readback in {time.monotonic()-start_time:.3f} s", flush=True)
     if args.cache or args.direct:
         start(link, load_elf(link, "build/cache.elf"))
-        finish(link, b"")
+        counts = finish(link, b"", timeout=120)
+        print("CPU DDR workload", dict(zip(PERF, counts)), flush=True)
         link.request(Op.HALT)
-        assert int.from_bytes(read_range(link, base+0x2000, 8), "little") == 0xa55aaaaabbbbcccc
+        assert int.from_bytes(read_range(link, base+0x10000, 8), "little") == 0xa55aaaaabbbbcccc
         link.request(Op.RESUME)
         link.request(Op.RESET_HOLD)
-        print("PASS DDR dirty eviction, fence.i, graceful writeback and resume" if args.cache
-              else "PASS direct CPU DDR loads, stores, fence.i, halt, and resume", flush=True)
+        print("PASS 256 KiB CPU DDR stress, dirty eviction, fence.i, graceful writeback and resume" if args.cache
+              else "PASS 256 KiB direct CPU DDR stress, fence.i, halt, and resume", flush=True)
 finally:
     port.close()

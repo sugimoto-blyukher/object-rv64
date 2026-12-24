@@ -1,0 +1,54 @@
+[Assembly]
+Added 2 RAMB36 width entries to build/cache-refactor/ddr-experiment/forwarding-route/arty.sp7-db/segbits_bram_l.db
+Added 2 RAMB36 width entries to build/cache-refactor/ddr-experiment/forwarding-route/arty.sp7-db/segbits_bram_r.db
+
+[JTAG and programming]
+Jtag frequency : requested 6.00MHz    -> real 6.00MHz   
+index 0:
+	idcode 0x362f093
+	manufacturer xilinx
+	family spartan7
+	model  xc7s50
+	irlength 6
+openFPGALoader -b arty_s7_50 "build/cache-refactor/ddr-experiment/forwarding-route/arty.bit"
+Jtag frequency : requested 6.00MHz    -> real 6.00MHz   
+Open file build/cache-refactor/ddr-experiment/forwarding-route/arty.bit DONE
+Parse file Unknown key Generator
+DONE
+load program
+
+Load SRAM: [================                                  ] 32.00%
+
+Load SRAM: [=================================                 ] 66.00%
+
+Load SRAM: [==================================================] 100.00%
+
+Done
+Shift IR 35
+ir: 1 isc_done 1 isc_ena 0 init 1 done 1
+
+[Board info immediately after programming]
+{"clock_hz": 12000000, "tcm_size": 32768, "ddr_size": 268435456, "state": 0, "ddr_ready": 0}
+
+[DDR and CPU stress run 1]
+PASS 32 KiB TCM bounds, non-aliasing and profile-linked ELF
+PASS walking bits, 90 address probes across 256 MiB and 8 KiB transfer with readback in 7.771 s
+CPU DDR workload {'cycles': 1702307, 'retired': 139393, 'branches': 40968, 'taken_branches': 8190, 'traps': 0}
+PASS 256 KiB CPU DDR stress, dirty eviction, fence.i, graceful writeback and resume
+
+[DDR and CPU stress run 2]
+PASS 32 KiB TCM bounds, non-aliasing and profile-linked ELF
+PASS walking bits, 90 address probes across 256 MiB and 8 KiB transfer with readback in 7.771 s
+CPU DDR workload {'cycles': 1702239, 'retired': 139393, 'branches': 40968, 'taken_branches': 8190, 'traps': 0}
+PASS 256 KiB CPU DDR stress, dirty eviction, fence.i, graceful writeback and resume
+
+[DDR and CPU stress run 3]
+PASS 32 KiB TCM bounds, non-aliasing and profile-linked ELF
+PASS walking bits, 90 address probes across 256 MiB and 8 KiB transfer with readback in 7.772 s
+CPU DDR workload {'cycles': 1702264, 'retired': 139393, 'branches': 40968, 'taken_branches': 8190, 'traps': 0}
+PASS 256 KiB CPU DDR stress, dirty eviction, fence.i, graceful writeback and resume
+
+[Privilege and page tables in DDR]
+PASS Sv39 1 GiB/2 MiB/4 KiB, A/D updates, ASID WARL, SFENCE.VMA, SUM, PMP priority, S-mode fault delegation, U-mode ECALL and split-page fetch fault [3247, 204, 30, 2, 5]
+PASS Sv39 page-table walks and A/D writes through cached DDR
+PASS CLINT MSIP and timer, virtual UART PLIC claim/complete, delegated SSIP [1845, 358, 253, 239, 4]

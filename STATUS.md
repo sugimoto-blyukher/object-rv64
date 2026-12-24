@@ -1,6 +1,10 @@
 # Implementation and verification status
 
-The original RV64 SoC passed the bare-metal gate on the XC7S50 at a **12 MHz CPU clock and 115200 baud**. The separate DDR-only image also passed physical calibration and memory probes at 1 Mbaud. The combined Linux FPGA boot gate remains open.
+The current 4 KiB + 4 KiB direct-mapped profile closed timing on the Arty S7-50, passed physical memory stress, and booted Linux 6.12.10 to a verified BusyBox shell using unmodified OpenSBI 1.6. [Final FPGA implementation](#final-fpga-implementation), [Physical Linux transcript](results/cache-final-linux.txt)
+
+## Original baseline
+
+The original RV64 SoC passed the bare-metal gate on the XC7S50 at a **12 MHz CPU clock and 115200 baud**. The separate DDR-only image also passed physical calibration and memory probes at 1 Mbaud. The combined Linux FPGA boot gate was still open at that point.
 
 | Milestone | Actual result |
 |---|---|
@@ -65,4 +69,133 @@ The resumed SDK produced a 939,008-byte Buildroot CPIO, a 136,120-byte OpenSBI i
 
 The final `make test` run passed the protocol suite with transmit backpressure, the 32 KiB address and linker checks, Spike, the privilege tests, DDR cache eviction, FENCE.I, writeback, resume, and the OpenSBI FW_JUMP/BASE/TIME test with the exact SDK firmware. It reached the freestanding Linux 6.12.10 PID 1 marker in 1,111.726 seconds of simulator wall time. The uncompressed image ran the Buildroot init process, presented the serial login, and accepted `root` over the framed console. RUN to shell took 1,871.500 seconds of simulator wall time. The post-login shell checks and the Linux HALT/RESUME marker remain open. That test was stopped after about 12 minutes without further console output. [Regression evidence](results/simulation-bram.txt), [Linux PID 1 transcript](results/linux-probe-final-bram.txt), [BusyBox transcript](results/linux-busybox-sdk-uncompressed.txt), [gzip timeout](results/linux-busybox-sdk-gzip.txt)
 
-The board still identified as XC7S50 IDCODE `0x0362f093` and answered over `/dev/ttyUSB1` at 115200 baud with the 12 MHz standalone TCM configuration in reset-held state. The combined design remains pre-flash pending DDR setup and D-cache tag RAM hold closure.
+The board still identified as XC7S50 IDCODE `0x0362f093` and answered over `/dev/ttyUSB1` at 115200 baud with the 12 MHz standalone TCM configuration in reset-held state. At that baseline, the combined design was still pending DDR setup and D-cache tag RAM hold closure.
+
+## Cache refactoring
+
+The comparison starts at revision `fde547cbecc5d910040c6e6fc2c2f777ca204170`, using the original frame-RAM and synchronous block-tag design at static seed 6. The experimental DDR byte-index build used a different DDR controller netlist. The directly comparable baseline used the unmodified controller with 12 MHz CPU, 1 Mbaud, two ways and 128 sets in each cache.
+
+The revised default uses one way and 128 sets per cache. Tag reads remain synchronous and use distributed RAM, which removes the direct path from the saved request-address registers to the tag BRAM data inputs. The cache lines remain 32 bytes, the combined profile still has 32 KiB of TCM, and the one-way elaboration has no way-selection muxes, second-way RAM, replacement state, or way bit in the flush counter.
+
+Toolchain for this run is OpenXC7 `2026-12-15` with nextpnr-xilinx `7077312a`, chip database `a59e7c7de35a3d73`, Yosys `0.72+2 (3b0ab073e)`, Verilator `5.055 (v5.054-633-gca416bdfe)`, Spike `1.1.1-dev`, and openFPGALoader `1.2.0`. The DDR demo sources are pinned to `1201cfe408c1e4f149aed64a793f611ad153eeff`.
+
+```sh
+export PYTHONPATH=build/python
+make test
+make test-ddr test-ddr-privilege PROFILE=linux-single ICACHE_WAYS=2 DCACHE_WAYS=2
+make test-ddr test-ddr-privilege PROFILE=linux-single ICACHE_SETS=64 ICACHE_WAYS=2 DCACHE_SETS=256
+make test-ddr test-ddr-privilege PROFILE=linux-single ICACHE_SETS=256 DCACHE_SETS=32 DCACHE_WAYS=2
+make test-ddr test-ddr-privilege PROFILE=linux-single ICACHE_SETS=2 DCACHE_SETS=1024 DCACHE_WAYS=2
+DDR_TIMING=0 PLACER=static make bitstream PROFILE=linux-single FREQ_MHZ=12 BAUD=1000000 SEED=6 BOARD_OUT=build/cache-refactor/direct-baseline-route
+```
+
+| Simulation profile | CPU DDR workload cycles |
+|---|---:|
+| Original RTL, 128 sets × 2 ways on both caches | 1,681,339 |
+| Revised 128 × 2 on both caches | 1,681,339 |
+| Default 128 × 1 on both caches | 1,680,981 |
+| I 64 × 2, D 256 × 1 | 1,681,339 |
+| I 256 × 1, D 32 × 2 | 1,680,789 |
+| I 2 × 1, D 1024 × 2 | 1,686,741 |
+
+All rows used the same Verilator memory model and identical 256 KiB CPU DDR workload. Each retired 139,393 instructions and took no traps. The workload probes all four beats per cache line in DDR windows at both ends of the map and exercises instruction conflicts, self-modifying code, and a dirty halfword writeback at HALT. The refactored profiles also passed the existing Sv39 suite with page tables placed in DDR, including A/D updates. The protocol backpressure, TCM, Spike and OpenSBI regressions passed. The combined protocol ALU workload completed in 20,110 cycles in all five runs. All 40 cache module elaborations passed lint across the supported set counts, associativities, and read-only/writable options. The Makefile rejected invalid set counts and way counts. Linux 6.12.10 reached the freestanding PID 1 marker in 950.796 seconds of simulator wall time. [Simulation log](results/cache-refactor-simulation.txt), [Linux transcript](results/cache-direct-linux-probe.txt)
+
+| Whole SoC synthesis | LUT1–LUT6 | FF | RAMB36E1 | RAMB18E1 |
+|---|---:|---:|---:|---:|
+| Original seed-6 synthesis | 20,384 | 8,719 | 12 | 9 |
+| Revised default | 18,984 | 7,851 | 10 | 5 |
+
+The revised netlist uses two RAMB36E1 for L1 data and 32 RAM128X1S for the tags. Synthesis saved 1,400 logic LUTs, 868 FFs, two RAMB36E1, and four RAMB18E1.
+
+
+| Static seed 6 route | CPU estimated Fmax | DDR estimated Fmax | DDR setup slack | CPU hold failures | Packed LUT sites |
+|---|---:|---:|---:|---:|---:|
+| Original | 43.55 MHz | 72.42 MHz | −1.81 ns | 2 | 28,533 |
+| Revised default, original DDR RTL | 45.32 MHz | 73.77 MHz | −1.56 ns | 0 reported | 27,187 |
+| Same netlist, slack-prioritized router | 46.32 MHz | 73.78 MHz | −1.55 ns | 0 reported | 27,187 |
+
+The initial revised route eliminated the tag memory hold violations and reached 12 MHz CPU timing. The DDR setup path still took 13.555 ns, with 10.630 ns in routing and 2.925 ns in logic, clock-to-Q and setup. The endpoints were both in lane 0's DDR calibration start-index register. The route using `--router2-slack-order --router2-bb-budget` instead ended at the Wishbone stall register from the stage 2 bank selector. That path took 13.553 ns, including 10.428 ns of routing. Neither route was assembled into a bitstream. [Default route report](results/cache-direct-seed6-timing.json), [Slack-prioritized route report](results/cache-direct-seed6-slack-timing.json)
+
+The next implementation trials addressed the two DDR endpoints directly. Calibration offset tracking was narrowed to the eight reachable byte offsets. The bank-status query for Wishbone stall was moved ahead of anticipation and forwards anticipation's effects to the requested bank. The offset arithmetic, data, mask and pattern slices have a Yosys SAT proof. Yosys also proved all 3,957 matched controller equivalence cells for the anticipation change at the board parameters. [Calibration proof](results/linux-ddr-byte-index-proof.txt)
+
+| DDR trial, static seed 6 | Packed LUT sites | CPU estimated Fmax | DDR estimated Fmax | DDR path logic and routing |
+|---|---:|---:|---:|---:|
+| Byte index and anticipation forwarding, slack-prioritized route | 26,350 | 44.03 MHz | 74.07 MHz | 3.475 ns and 10.026 ns |
+| Same netlist with placement optimization at radius 2 for 10 rounds | 26,350 | 41.44 MHz | 72.74 MHz | 3.450 ns and 10.297 ns |
+
+Both trials still ended at the Wishbone stall register from the stage 2 bank selector, with 22 logic arcs. A standalone placement reference cut from the same mapped netlist reached 53.96 MHz, so its placement was unsuitable for reuse. The next RTL trials compute readiness from the bank counters and forward stage 2 commands before anticipation. A separate variant computes per-bank predicates before selecting the bank. Both passed the same 3,957-cell equivalence check. [Anticipation timing report](results/cache-ddr-anticipation-timing.json), [Placement timing report](results/cache-ddr-placement-timing.json)
+
+
+### First timing-closed build
+
+Forwarding stage 2 readiness directly from the current bank counters closed timing with the default 4 KiB + 4 KiB direct-mapped configuration. The routed DDR critical path moved back to calibration, where the byte-index version took 11.737 ns. The 12 MHz CPU and 83.33 MHz DDR constraints stayed active throughout routing.
+
+| Final static seed 6 build | Original | Revised |
+|---|---:|---:|
+| Synthesized LUT1–LUT6 | 20,384 | 18,063 |
+| FF | 8,719 | 7,825 |
+| RAMB36E1 | 12 | 10 |
+| RAMB18E1 | 9 | 5 |
+| Packed LUT sites | 28,533 | 26,266 |
+| CPU estimated Fmax | 43.55 MHz | 46.80 MHz |
+| CPU setup slack | +60.370 ns | +61.966 ns |
+| DDR estimated Fmax | 72.42 MHz | 85.20 MHz |
+| DDR setup slack | −1.809 ns | +0.263 ns |
+| CPU hold violations | 2 at −0.05 ns | 0 reported |
+| DDR path logic and routing | 2.600 ns and 11.209 ns | 2.150 ns and 9.587 ns |
+| CPU path logic and routing | 4.389 ns and 18.574 ns | 4.808 ns and 16.559 ns |
+
+The path logic column includes clock-to-Q and setup. OpenXC7 emitted its three existing warnings about the optional `-name`, `-add` and `-waveform` fields on the vendor's 100 MHz input clock. It derived the 12 MHz CPU and 83.33 MHz DDR constraints and reported zero timing errors after routing. [Closed timing report](results/cache-ddr-closed-timing.json)
+
+Yosys proved all 3,957 matched controller equivalence cells for the complete timing change. Its induction step proved the remaining 319 cells after the byte-index relation was exposed as an equivalence point. The first assembly exposed four missing Project X-Ray entries for the RAMB36 port-B width flags. The build now adds them to an output-local Spartan-7 database copy after checking their encodings against the matching Artix-7 and Kintex-7 entries and the Spartan-7 masks. The installed database and routed FASM stay intact. [Controller equivalence proof](results/cache-ddr-equivalence.txt)
+
+The timing-closed image programmed into XC7S50 SRAM over JTAG. Three physical runs passed the TCM checks, walking bits, 90 address probes spanning 256 MiB, the 8 KiB block transfer, and 256 KiB of CPU memory stress. CPU workload counts were 1,702,307, 1,702,239 and 1,702,264 cycles at 12 MHz. The median was 1,702,264 cycles for the same ELF used in simulation. The board also passed dirty eviction, FENCE.I, graceful writeback, HALT/RESUME, Sv39 translation with page tables in cached DDR, and the interrupt tests. The original combined build was held at the timing gate, so there is no equivalent physical cycle comparison. [Programming and memory-test log](results/cache-physical-memory.txt)
+
+
+The bank-local predicate experiment reached 89.48 MHz DDR and 42.27 MHz CPU. Keeping the controller hierarchy through technology mapping and flattening it before placement reached 120.11 MHz DDR and 40.57 MHz CPU. Both were static seed-6 routes with the same constraints and zero reported hold violations. The first physically exercised route used the smaller readiness-forwarding change. The hierarchical route informed the final build after the Linux interrupt fix. [Bank-local timing report](results/cache-ddr-bank-lookup-timing.json), [Hierarchical mapping report](results/cache-ddr-hierarchical-timing.json)
+
+
+### Linux interrupt recovery
+
+The first physical Linux 6.12.10 boot reached the serial console but did not reach login within 300 seconds. Subsequent board samples repeatedly placed execution in the PLIC interrupt path, with about 1,220 traps per second. The directed regression showed that read/modify/write instructions targeting `mip` could latch the live hardware SEIP signal into the software pending bit while updating STIP. The corrected CSR logic still includes external SEIP in reads and applies writes to the software-pending state. The directed regression failed before the fix and passed after it, together with Spike, the DDR and Sv39 suites, and OpenSBI firmware handoff. [RISC-V privileged ISA](https://docs.riscv.org/reference/isa/priv/machine.html), [Directed regression and physical snapshots](results/cache-seip-regression.txt)
+
+
+A diagnostic OpenSBI build on that same FPGA image cleared the software SEIP bit during its timer updates. With the original kernel and DTB, it got through Buildroot init, logged in as root, ran the shell and tmpfs checks, and printed both `SOC-LINUX-PASS` and `SOC-RESUME-PASS`. This isolated the interrupt defect before the corrected RTL was programmed. The final tests use the original, unmodified OpenSBI 1.6. [Diagnostic physical transcript](results/cache-linux-firmware-diagnostic.txt)
+
+### Final FPGA implementation
+
+The flat design with the SEIP correction closed at 83.61 MHz DDR with +0.040 ns setup slack. The selected build combines the bank-local readiness checks with separate DDR technology mapping through ABC9, then flattens the mapped design for static placement. With seed 6 and the slack-prioritized router, this gives +3.663 ns DDR setup slack and preserves the 12 MHz CPU clock. [Flat timing report](results/cache-seip-flat-timing.json), [Final timing report](results/cache-final-timing.json)
+
+| Final static seed-6 comparison | Original two-way | Final direct-mapped |
+|---|---:|---:|
+| Synthesized LUT1–LUT6 | 20,384 | 18,047 |
+| FF | 8,719 | 8,063 |
+| RAMB36E1 | 12 | 10 |
+| RAMB18E1 | 9 | 5 |
+| Packed LUT sites | 28,533 | 26,247 |
+| CPU estimated Fmax | 43.55 MHz | 44.04 MHz |
+| CPU setup slack | +60.370 ns | +60.628 ns |
+| DDR estimated Fmax | 72.42 MHz | 119.95 MHz |
+| DDR setup slack | −1.809 ns | +3.663 ns |
+| Hold violations | 2 CPU, each −0.05 ns | 0 reported |
+| DDR path logic and routing | 2.600 ns and 11.209 ns | 1.425 ns and 6.912 ns |
+| CPU path logic and routing | 4.389 ns and 18.574 ns | 5.102 ns and 17.603 ns |
+
+A default Makefile rebuild matched the programmed FASM, configuration frames and bitstream payload byte for byte. [Build log and image hashes](results/cache-final-build.txt)
+
+The final timing-closed bitstream passed three physical DDR and CPU stress runs. The CPU workloads took 1,702,269, 1,702,288, and 1,702,203 cycles, with a median of 1,702,269. The final image also passed the hardware SEIP regression, Sv39 and interrupts. The final `make test` run completed, including the freestanding Linux PID 1 probe at 837.913 seconds of simulator wall time. [Final physical memory log](results/cache-final-physical-memory.txt), [Final simulation log](results/cache-refactor-simulation.txt)
+
+
+### Physical Linux boot
+
+The stock SDK images uploaded with readback in 126.630 seconds. Linux 6.12.10 reached the BusyBox 1.37.0 root shell 717.898 seconds after RUN. The smoke test checked `uname -m` (`riscv64`), `/proc/cpuinfo` (`sv39`), `free`, tmpfs mount and file I/O, a child shell running `grep`, and `sleep 1`. It printed `SOC-LINUX-PASS` and then `SOC-RESUME-PASS` after a physical HALT/RESUME. The minimal kernel has networking disabled, so the stock Buildroot networking init script reported an unsupported socket syscall. The board was left running the verified image. [Physical Linux transcript](results/cache-final-linux.txt)
+
+```sh
+python3 verification/ddr_equivalence.py
+make bitstream PROFILE=linux-single FREQ_MHZ=12 BAUD=1000000 SEED=6
+make flash PROFILE=linux-single FREQ_MHZ=12 BAUD=1000000 SEED=6
+export PYTHONPATH=build/python
+python3 verification/ddr.py --port /dev/ttyUSB1 --baud 1000000 --cache
+python3 verification/privilege.py --port /dev/ttyUSB1 --baud 1000000 --ddr-page-tables
+python3 verification/linux_boot.py --port /dev/ttyUSB1 --baud 1000000 --repeat 1 --timeout 1200
+```

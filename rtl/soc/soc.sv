@@ -7,7 +7,11 @@ module soc #(
     parameter integer TCM_BYTES = HAS_DDR && CPU_ENABLED ? 32 * 1024 : 128 * 1024,
     parameter logic ENABLE_CACHES = 1,
     parameter logic REGISTER_WRITEBACK = 0,
-    parameter ROM_FILE = "build/boot.hex"
+    parameter ROM_FILE = "build/boot.hex",
+    parameter integer ICACHE_SETS = 128,
+    parameter integer ICACHE_WAYS = 1,
+    parameter integer DCACHE_SETS = 128,
+    parameter integer DCACHE_WAYS = 1
 ) (
     input logic clk, reset,
     input logic rx_valid, rx_error,
@@ -103,7 +107,8 @@ module soc #(
     assign ddr_wdata = host_req ? {8{host_out}} : cache_wdata;
     assign ddr_mask = host_req ? (8'b1 << host_addr[2:0]) : cache_mask;
     generate if (HAS_DDR && CPU_ENABLED && ENABLE_CACHES) begin: cached_ddr
-        ddr_frontend cache (
+        ddr_frontend #(.ICACHE_SETS(ICACHE_SETS),.ICACHE_WAYS(ICACHE_WAYS),
+                       .DCACHE_SETS(DCACHE_SETS),.DCACHE_WAYS(DCACHE_WAYS)) cache (
             .clk,.reset,.discard(cpu_reset),.halt(halt_request),.idle_core(cpu_idle),
             .fence(fence_i),.fence_done,.fence_error,.quiescent(cache_quiescent),
             .request(req && cpu_ddr),.fetch,.write_valid(store),.addr(addr[27:0]),.wdata,.mask,

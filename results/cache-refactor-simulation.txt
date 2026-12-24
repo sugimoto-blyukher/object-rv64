@@ -1,0 +1,141 @@
+Toolchain: Verilator 5.055 (v5.054-633-gca416bdfe), Spike 1.1.1-dev.
+All cycle comparisons use the same verification/cache.S ELF in the five-cycle DDR model.
+
+[core]
+{'cycles': 14074, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 14074, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 14074, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 14074, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 14074, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+PASS framed memory, maximum payloads, CRC, exact retry, sequence conflict, halt/resume, reset recovery, ELF hello/echo and ALU benchmark
+{'cycles': 16084, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 16084, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 16084, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 16084, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 16084, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+PASS framed memory, maximum payloads, CRC, exact retry, sequence conflict, halt/resume, reset recovery, ELF hello/echo and ALU benchmark
+PASS Spike 945 ordered commits and 161 memory transactions, seed 0x56434
+PASS Sv39 1 GiB/2 MiB/4 KiB, A/D updates, ASID WARL, SFENCE.VMA, SUM, PMP priority, S-mode fault delegation, U-mode ECALL and split-page fetch fault [1282, 198, 30, 2, 5]
+PASS CLINT MSIP and timer, virtual UART PLIC claim/complete, delegated SSIP [10625, 2114, 2009, 1995, 4]
+
+[direct-short]
+PASS 32 KiB TCM bounds, non-aliasing and profile-linked ELF
+{'cycles': 20110, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 20110, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 20110, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 20110, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+{'cycles': 20110, 'retired': 4019, 'branches': 1001, 'taken_branches': 999, 'traps': 0}
+PASS framed memory, maximum payloads, CRC, exact retry, sequence conflict, halt/resume, reset recovery, ELF hello/echo and ALU benchmark
+PASS walking bits, 90 address probes across 256 MiB and 8 KiB transfer with readback in 29.934 s
+PASS DDR dirty eviction, fence.i, graceful writeback and resume
+PASS OpenSBI FW_JUMP, hart ID, DTB pointer, satp, BASE ECALL and S-mode TIME interrupt
+
+[baseline-ddr]
+PASS 32 KiB TCM bounds, non-aliasing and profile-linked ELF
+PASS walking bits, 90 address probes across 256 MiB and 8 KiB transfer with readback in 51.316 s
+CPU DDR workload {'cycles': 1681339, 'retired': 139393, 'branches': 40968, 'taken_branches': 8190, 'traps': 0}
+PASS 256 KiB CPU DDR stress, dirty eviction, fence.i, graceful writeback and resume
+
+[direct-ddr]
+PASS 32 KiB TCM bounds, non-aliasing and profile-linked ELF
+PASS Sv39 1 GiB/2 MiB/4 KiB, A/D updates, ASID WARL, SFENCE.VMA, SUM, PMP priority, S-mode fault delegation, U-mode ECALL and split-page fetch fault [2456, 204, 30, 2, 5]
+PASS Sv39 page-table walks and A/D writes through cached DDR
+PASS CLINT MSIP and timer, virtual UART PLIC claim/complete, delegated SSIP [10585, 2106, 2001, 1987, 4]
+PASS walking bits, 90 address probes across 256 MiB and 8 KiB transfer with readback in 32.552 s
+CPU DDR workload {'cycles': 1680981, 'retired': 139393, 'branches': 40968, 'taken_branches': 8190, 'traps': 0}
+PASS 256 KiB CPU DDR stress, dirty eviction, fence.i, graceful writeback and resume
+
+[i128x2-d128x2]
+PASS 32 KiB TCM bounds, non-aliasing and profile-linked ELF
+PASS Sv39 1 GiB/2 MiB/4 KiB, A/D updates, ASID WARL, SFENCE.VMA, SUM, PMP priority, S-mode fault delegation, U-mode ECALL and split-page fetch fault [2246, 204, 30, 2, 5]
+PASS Sv39 page-table walks and A/D writes through cached DDR
+PASS CLINT MSIP and timer, virtual UART PLIC claim/complete, delegated SSIP [10585, 2106, 2001, 1987, 4]
+PASS walking bits, 90 address probes across 256 MiB and 8 KiB transfer with readback in 28.288 s
+CPU DDR workload {'cycles': 1681339, 'retired': 139393, 'branches': 40968, 'taken_branches': 8190, 'traps': 0}
+PASS 256 KiB CPU DDR stress, dirty eviction, fence.i, graceful writeback and resume
+
+[i64x2-d256x1]
+PASS 32 KiB TCM bounds, non-aliasing and profile-linked ELF
+PASS Sv39 1 GiB/2 MiB/4 KiB, A/D updates, ASID WARL, SFENCE.VMA, SUM, PMP priority, S-mode fault delegation, U-mode ECALL and split-page fetch fault [2220, 204, 30, 2, 5]
+PASS Sv39 page-table walks and A/D writes through cached DDR
+PASS CLINT MSIP and timer, virtual UART PLIC claim/complete, delegated SSIP [10585, 2106, 2001, 1987, 4]
+PASS walking bits, 90 address probes across 256 MiB and 8 KiB transfer with readback in 31.913 s
+CPU DDR workload {'cycles': 1681339, 'retired': 139393, 'branches': 40968, 'taken_branches': 8190, 'traps': 0}
+PASS 256 KiB CPU DDR stress, dirty eviction, fence.i, graceful writeback and resume
+
+[i256x1-d32x2]
+PASS 32 KiB TCM bounds, non-aliasing and profile-linked ELF
+PASS Sv39 1 GiB/2 MiB/4 KiB, A/D updates, ASID WARL, SFENCE.VMA, SUM, PMP priority, S-mode fault delegation, U-mode ECALL and split-page fetch fault [2246, 204, 30, 2, 5]
+PASS Sv39 page-table walks and A/D writes through cached DDR
+PASS CLINT MSIP and timer, virtual UART PLIC claim/complete, delegated SSIP [10585, 2106, 2001, 1987, 4]
+PASS walking bits, 90 address probes across 256 MiB and 8 KiB transfer with readback in 23.046 s
+CPU DDR workload {'cycles': 1680789, 'retired': 139393, 'branches': 40968, 'taken_branches': 8190, 'traps': 0}
+PASS 256 KiB CPU DDR stress, dirty eviction, fence.i, graceful writeback and resume
+
+[i2x1-d1024x2]
+PASS 32 KiB TCM bounds, non-aliasing and profile-linked ELF
+PASS Sv39 1 GiB/2 MiB/4 KiB, A/D updates, ASID WARL, SFENCE.VMA, SUM, PMP priority, S-mode fault delegation, U-mode ECALL and split-page fetch fault [1478, 204, 30, 2, 5]
+PASS Sv39 page-table walks and A/D writes through cached DDR
+PASS CLINT MSIP and timer, virtual UART PLIC claim/complete, delegated SSIP [10585, 2106, 2001, 1987, 4]
+PASS walking bits, 90 address probes across 256 MiB and 8 KiB transfer with readback in 21.089 s
+CPU DDR workload {'cycles': 1686741, 'retired': 139393, 'branches': 40968, 'taken_branches': 8190, 'traps': 0}
+PASS 256 KiB CPU DDR stress, dirty eviction, fence.i, graceful writeback and resume
+
+[uncached]
+PASS 32 KiB TCM bounds, non-aliasing and profile-linked ELF
+PASS walking bits, 90 address probes across 256 MiB and 8 KiB transfer with readback in 22.702 s
+CPU DDR workload {'cycles': 1221390, 'retired': 139393, 'branches': 40968, 'taken_branches': 8190, 'traps': 0}
+PASS 256 KiB direct CPU DDR stress, fence.i, halt, and resume
+
+[Final SEIP-corrected RTL, make test]
+PASS framed memory, maximum payloads, CRC, exact retry, sequence conflict, halt/resume, reset recovery, ELF hello/echo and ALU benchmark
+PASS framed memory, maximum payloads, CRC, exact retry, sequence conflict, halt/resume, reset recovery, ELF hello/echo and ALU benchmark
+PASS Spike 945 ordered commits and 161 memory transactions, seed 0x56434
+PASS Sv39 1 GiB/2 MiB/4 KiB, A/D updates, ASID WARL, SFENCE.VMA, SUM, PMP priority, S-mode fault delegation, U-mode ECALL and split-page fetch fault [1282, 198, 30, 2, 5]
+PASS CLINT MSIP and timer, UART PLIC claim/complete, SEIP CSR writes, delegated SSIP [10658, 2120, 2002, 1985, 4]
+PASS 32 KiB TCM bounds, non-aliasing and profile-linked ELF
+PASS walking bits, 90 address probes across 256 MiB and 8 KiB transfer with readback in 18.883 s
+CPU DDR workload {'cycles': 1680981, 'retired': 139393, 'branches': 40968, 'taken_branches': 8190, 'traps': 0}
+PASS 256 KiB CPU DDR stress, dirty eviction, fence.i, graceful writeback and resume
+PASS Sv39 1 GiB/2 MiB/4 KiB, A/D updates, ASID WARL, SFENCE.VMA, SUM, PMP priority, S-mode fault delegation, U-mode ECALL and split-page fetch fault [2456, 204, 30, 2, 5]
+PASS Sv39 page-table walks and A/D writes through cached DDR
+PASS CLINT MSIP and timer, UART PLIC claim/complete, SEIP CSR writes, delegated SSIP [10718, 2132, 2014, 1997, 4]
+PASS framed memory, maximum payloads, CRC, exact retry, sequence conflict, halt/resume, reset recovery, ELF hello/echo and ALU benchmark
+PASS OpenSBI FW_JUMP, hart ID, DTB pointer, satp, BASE ECALL and S-mode TIME interrupt
+SOC-LINUX-INIT PASSRun 1: console marker after 837.913 s
+
+[Final SEIP-corrected RTL, i128x2-d128x2]
+PASS 32 KiB TCM bounds, non-aliasing and profile-linked ELF
+PASS Sv39 1 GiB/2 MiB/4 KiB, A/D updates, ASID WARL, SFENCE.VMA, SUM, PMP priority, S-mode fault delegation, U-mode ECALL and split-page fetch fault [2246, 204, 30, 2, 5]
+PASS Sv39 page-table walks and A/D writes through cached DDR
+PASS CLINT MSIP and timer, UART PLIC claim/complete, SEIP CSR writes, delegated SSIP [10718, 2132, 2014, 1997, 4]
+PASS walking bits, 90 address probes across 256 MiB and 8 KiB transfer with readback in 31.034 s
+CPU DDR workload {'cycles': 1681339, 'retired': 139393, 'branches': 40968, 'taken_branches': 8190, 'traps': 0}
+PASS 256 KiB CPU DDR stress, dirty eviction, fence.i, graceful writeback and resume
+
+[Final SEIP-corrected RTL, i64x2-d256x1]
+PASS 32 KiB TCM bounds, non-aliasing and profile-linked ELF
+PASS Sv39 1 GiB/2 MiB/4 KiB, A/D updates, ASID WARL, SFENCE.VMA, SUM, PMP priority, S-mode fault delegation, U-mode ECALL and split-page fetch fault [2220, 204, 30, 2, 5]
+PASS Sv39 page-table walks and A/D writes through cached DDR
+PASS CLINT MSIP and timer, UART PLIC claim/complete, SEIP CSR writes, delegated SSIP [10718, 2132, 2014, 1997, 4]
+PASS walking bits, 90 address probes across 256 MiB and 8 KiB transfer with readback in 31.545 s
+CPU DDR workload {'cycles': 1681339, 'retired': 139393, 'branches': 40968, 'taken_branches': 8190, 'traps': 0}
+PASS 256 KiB CPU DDR stress, dirty eviction, fence.i, graceful writeback and resume
+
+[Final SEIP-corrected RTL, i256x1-d32x2]
+PASS 32 KiB TCM bounds, non-aliasing and profile-linked ELF
+PASS Sv39 1 GiB/2 MiB/4 KiB, A/D updates, ASID WARL, SFENCE.VMA, SUM, PMP priority, S-mode fault delegation, U-mode ECALL and split-page fetch fault [2246, 204, 30, 2, 5]
+PASS Sv39 page-table walks and A/D writes through cached DDR
+PASS CLINT MSIP and timer, UART PLIC claim/complete, SEIP CSR writes, delegated SSIP [10718, 2132, 2014, 1997, 4]
+PASS walking bits, 90 address probes across 256 MiB and 8 KiB transfer with readback in 32.356 s
+CPU DDR workload {'cycles': 1680789, 'retired': 139393, 'branches': 40968, 'taken_branches': 8190, 'traps': 0}
+PASS 256 KiB CPU DDR stress, dirty eviction, fence.i, graceful writeback and resume
+
+[Final SEIP-corrected RTL, i2x1-d1024x2]
+PASS 32 KiB TCM bounds, non-aliasing and profile-linked ELF
+PASS Sv39 1 GiB/2 MiB/4 KiB, A/D updates, ASID WARL, SFENCE.VMA, SUM, PMP priority, S-mode fault delegation, U-mode ECALL and split-page fetch fault [1478, 204, 30, 2, 5]
+PASS Sv39 page-table walks and A/D writes through cached DDR
+PASS CLINT MSIP and timer, UART PLIC claim/complete, SEIP CSR writes, delegated SSIP [10718, 2132, 2014, 1997, 4]
+PASS walking bits, 90 address probes across 256 MiB and 8 KiB transfer with readback in 36.348 s
+CPU DDR workload {'cycles': 1686741, 'retired': 139393, 'branches': 40968, 'taken_branches': 8190, 'traps': 0}
+PASS 256 KiB CPU DDR stress, dirty eviction, fence.i, graceful writeback and resume

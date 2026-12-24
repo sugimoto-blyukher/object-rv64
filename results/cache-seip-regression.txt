@@ -1,0 +1,31 @@
+[Directed regression before the CSR correction]
+riscv64-linux-gnu-ld -m elf64lriscv -T firmware/tcm.ld -o build/int-privilege.elf build/int-privilege.o
+riscv64-linux-gnu-as -march=rv64imac_zicsr_zifencei -mabi=lp64 -o build/int-interrupts.o verification/interrupts.S
+riscv64-linux-gnu-ld -m elf64lriscv -T firmware/tcm.ld -o build/int-interrupts.elf build/int-interrupts.o
+python3 verification/privilege.py --sim build/sim-privileged/Vsoc
+PASS Sv39 1 GiB/2 MiB/4 KiB, A/D updates, ASID WARL, SFENCE.VMA, SUM, PMP priority, S-mode fault delegation, U-mode ECALL and split-page fetch fault [1282, 198, 30, 2, 5]
+Traceback (most recent call last):
+  File "/home/sugimoto/rv64-soc/verification/privilege.py", line 32, in <module>
+    print("PASS CLINT MSIP and timer, virtual UART PLIC claim/complete, delegated SSIP", finish(link,b""))
+                                                                                         ^^^^^^^^^^^^^^^^
+  File "/home/sugimoto/rv64-soc/verification/integration.py", line 83, in finish
+    assert code == 0, code
+           ^^^^^^^^^
+AssertionError: 1
+make: *** [Makefile:104: test-privilege] Error 1
+rm build/int-interrupts.o build/int-privilege.o
+[After the CSR correction]
+PASS Spike 945 ordered commits and 161 memory transactions, seed 0x56434
+PASS CLINT MSIP and timer, UART PLIC claim/complete, SEIP CSR writes, delegated SSIP [10658, 2120, 2002, 1985, 4]
+PASS CLINT MSIP and timer, UART PLIC claim/complete, SEIP CSR writes, delegated SSIP [10718, 2132, 2014, 1997, 4]
+PASS OpenSBI FW_JUMP, hart ID, DTB pointer, satp, BASE ECALL and S-mode TIME interrupt
+[Physical Linux state before the CSR correction]
+TimeoutError: console did not emit b'login:' (state=1, reason=0, pc=0xffffffff800d4d04)
+Board snapshot 08:42:55 state=1 reason=0 pc=0xffffffff80024930 {'cycles': 6043283467, 'retired': 215909166, 'branches': 17639878, 'taken_branches': 9668592, 'traps': 447923}
+Board snapshot 08:43:15 state=1 reason=0 pc=0xffffffff800d3f7e {'cycles': 6283853755, 'retired': 224070737, 'branches': 18228102, 'taken_branches': 9987214, 'traps': 472432}
+Board snapshot 08:43:35 state=1 reason=0 pc=0xffffffff80027d56 {'cycles': 6524231695, 'retired': 232225785, 'branches': 18815849, 'taken_branches': 10305576, 'traps': 496922}
+Board snapshot 08:43:55 state=1 reason=0 pc=0xffffffff800a0576 {'cycles': 6764604127, 'retired': 240380646, 'branches': 19403589, 'taken_branches': 10623936, 'traps': 521411}
+Board snapshot 08:44:15 state=1 reason=0 pc=0xffffffff800d4d04 {'cycles': 7004982811, 'retired': 248535703, 'branches': 19991338, 'taken_branches': 10942300, 'traps': 545901}
+Board snapshot 08:44:35 state=1 reason=0 pc=0xffffffff800df8e0 {'cycles': 7245547015, 'retired': 256697079, 'branches': 20579550, 'taken_branches': 11260915, 'traps': 570409}
+Board snapshot 08:44:55 state=1 reason=0 pc=0xffffffff800df8de {'cycles': 7486115299, 'retired': 264858582, 'branches': 21167766, 'taken_branches': 11579532, 'traps': 594918}
+Board snapshot 08:45:15 state=1 reason=0 pc=0xffffffff8000a7b4 {'cycles': 7726686019, 'retired': 273020155, 'branches': 21755984, 'taken_branches': 11898150, 'traps': 619428}

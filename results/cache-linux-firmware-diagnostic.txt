@@ -1,0 +1,177 @@
+[Physical Linux boot with diagnostic OpenSBI timer changes]
+Run 1: image upload and readback 131.218 s
+
+OpenSBI v1.6
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : Arty S7-50 RV64 SoC
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 1000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : ---
+Platform Shutdown Device    : ---
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 193 KB
+Firmware RW Offset          : 0x20000
+Firmware RW Size            : 65 KB
+Firmware Heap Offset        : 0x27000
+Firmware Heap Size          : 37 KB (total), 2 KB (reserved), 11 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 432 B (used), 3664 B (free)
+Runtime SBI Version         : 2.0
+Standard SBI Extensions     : time,rfnc,ipi,base,hsm,pmu,dbcn,legacy
+Experimental SBI Extensions : fwft,sse
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region01            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region02            : 0x0000000080000000-0x000000008001ffff M: (R,X) S/U: ()
+Domain0 Region03            : 0x0000000080020000-0x000000008003ffff M: (R,W) S/U: ()
+Domain0 Region04            : 0x000000000c000000-0x000000000fffffff M: (I,R,W) S/U: (R,W)
+Domain0 Region05            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x0000000088000000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.11
+Boot HART Base ISA          : rv64imac
+Boot HART ISA Extensions    : zicntr
+Boot HART PMP Count         : 8
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 30
+Boot HART MHPM Info         : 0 (0x00000000)
+Boot HART Debug Triggers    : 0 triggers
+Boot HART MIDELEG           : 0x0000000000000222
+Boot HART MEDELEG           : 0x000000000000b109
+Linux version 6.12.10 (rv64-soc@arty-s7-50) (riscv64-buildroot-linux-musl-gcc.br_real (Buildroot 2025.02.1) 13.3.0, GNU ld (GNU Binutils) 2.43.1) #1 Fri Jan 10 00:00:00 UTC 2025
+Machine model: Arty S7-50 RV64 SoC
+SBI specification v2.0 detected
+SBI implementation ID=0x1 Version=0x10006
+SBI TIME extension detected
+SBI IPI extension detected
+SBI RFENCE extension detected
+SBI DBCN extension detected
+earlycon: ns16550a0 at MMIO32 0x0000000010000000 (options '')
+printk: legacy bootconsole [ns16550a0] enabled
+efi: UEFI not found.
+OF: reserved mem: 0x0000000080000000..0x000000008001ffff (128 KiB) nomap non-reusable mmode_resv0@80000000
+OF: reserved mem: 0x0000000080020000..0x000000008003ffff (128 KiB) nomap non-reusable mmode_resv1@80020000
+Zone ranges:
+  DMA32    [mem 0x0000000080000000-0x000000008fffffff]
+  Normal   empty
+Movable zone start for each node
+Early memory node ranges
+  node   0: [mem 0x0000000080000000-0x000000008003ffff]
+  node   0: [mem 0x0000000080040000-0x000000008fffffff]
+Initmem setup node 0 [mem 0x0000000080000000-0x000000008fffffff]
+riscv: base ISA extensions acim
+riscv: ELF capabilities acim
+Kernel command line: console=ttyS0,115200 earlycon
+Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+Built 1 zonelists, mobility grouping on.  Total pages: 65536
+mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+riscv-intc: 64 local interrupts mapped
+clocksource: riscv_clocksource: mask: 0xffffffffffffffff max_cycles: 0x1d854df40, max_idle_ns: 3526361616960 ns
+sched_clock: 64 bits at 1000kHz, resolution 1000ns, wraps every 2199023255500ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 2.00 BogoMIPS (lpj=10000)
+pid_max: default: 32768 minimum: 301
+Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+ASID allocator disabled (0 bits)
+EFI services will not be available.
+Memory: 252188K/262144K available (898K kernel code, 542K rwdata, 221K rodata, 1093K init, 225K bss, 9076K reserved, 0K cma-reserved)
+devtmpfs: initialized
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+futex hash table entries: 256 (order: 0, 6144 bytes, linear)
+cpu0: Ratio of byte access time to unaligned word access is 0.06, unaligned accesses are slow
+clocksource: Switched to clocksource riscv_clocksource
+workingset: timestamp_bits=62 max_order=16 bucket_order=0
+riscv-plic: interrupt-controller@c000000: mapped 1 interrupts with 1 handlers for 2 contexts.
+Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+printk: legacy console [ttyS0] disabled
+10000000.serial: ttyS0 at MMIO 0x10000000 (irq = 1, base_baud = 115200) is a 16550A
+printk: legacy console [ttyS0] enabled
+printk: legacy console [ttyS0] enabled
+printk: legacy bootconsole [ns16550a0] disabled
+printk: legacy bootconsole [ns16550a0] disabled
+clk: Disabling unused clocks
+Freeing unused kernel image (initmem) memory: 1092K
+Kernel memory protection not selected by kernel config.
+Run /init as init process
+seedrng: can't determine pool size, assuming 256 bits: No such file or directory
+Saving 256 bits of non-creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+
+[Continued console and live board snapshots]
+[09:00:21] state=1 reason=0 pc=0xffffffff8009f19a riscv_intc_irq {'cycles': 6377382555, 'retired': 226748253, 'branches': 22414790, 'taken_branches': 11771856, 'traps': 197206}
+[09:00:36] state=1 reason=0 pc=0x00000000800004d2 ?? {'cycles': 6557864967, 'retired': 232956533, 'branches': 23044840, 'taken_branches': 12086380, 'traps': 203235}
+Running sysctl: [09:00:51] state=1 reason=0 pc=0xffffffff8001b820 update_curr {'cycles': 6738330543, 'retired': 239219511, 'branches': 23687231, 'taken_branches': 12412153, 'traps': 209424}
+[09:01:06] state=1 reason=0 pc=0xffffffff8002749a handle_percpu_devid_irq {'cycles': 6919005399, 'retired': 245656457, 'branches': 24360969, 'taken_branches': 12752430, 'traps': 215521}
+[09:01:22] state=1 reason=0 pc=0xffffffff800326fc clockevents_program_event {'cycles': 7099663419, 'retired': 252159385, 'branches': 25043640, 'taken_branches': 13097928, 'traps': 221449}
+[09:01:37] state=1 reason=0 pc=0xffffffff8001f3fa calc_global_load_tick {'cycles': 7280147139, 'retired': 258628157, 'branches': 25717929, 'taken_branches': 13438526, 'traps': 227401}
+[09:01:52] state=1 reason=0 pc=0xffffffff80030580 ktime_get_update_offsets_now {'cycles': 7460687583, 'retired': 265089879, 'branches': 26390453, 'taken_branches': 13782962, 'traps': 233367}
+OK
+[09:02:07] state=1 reason=0 pc=0xffffffff800df8e0 handle_riscv_irq {'cycles': 7641084099, 'retired': 271352597, 'branches': 27034991, 'taken_branches': 14120444, 'traps': 239327}
+Starting network: [09:02:22] state=1 reason=0 pc=0xffffffff8002f344 update_fast_timekeeper {'cycles': 7821750075, 'retired': 277346838, 'branches': 27626570, 'taken_branches': 14426566, 'traps': 245139}
+[09:02:37] state=1 reason=0 pc=0xffffffff8004b220 vm_normal_page {'cycles': 8002607895, 'retired': 283280600, 'branches': 28215447, 'taken_branches': 14733375, 'traps': 250970}
+ip: socket: Function not implemented
+ip: socket: Function not implemented
+FAIL
+[09:02:52] state=1 reason=0 pc=0xffffffff800e29c6 handle_exception {'cycles': 8183091603, 'retired': 289549272, 'branches': 28840851, 'taken_branches': 15059172, 'traps': 256678}
+Starting crond: [09:03:07] state=1 reason=0 pc=0x0000000080009866 ?? {'cycles': 8363559543, 'retired': 295056576, 'branches': 29387921, 'taken_branches': 15344040, 'traps': 262652}
+OK
+crond[59]: crond (busybox 1.37.0) started, log level 8
+[09:03:22] state=1 reason=0 pc=0x00000000000102e2 ?? {'cycles': 8544172335, 'retired': 301424370, 'branches': 30032231, 'taken_branches': 15672905, 'traps': 268525}
+
+Welcome to Buildroot
+buildroot login: [09:03:24] state=1 reason=0 pc=0xffffffff80032d22 update_vsyscall {'cycles': 8565856671, 'retired': 302139024, 'branches': 30104926, 'taken_branches': 15710700, 'traps': 269304}
+root
+login[60]: root login on 'ttyS0'
+[09:03:39] state=1 reason=0 pc=0x000000008000048e ?? {'cycles': 8746510923, 'retired': 308269069, 'branches': 30715520, 'taken_branches': 16027206, 'traps': 275229}
+# [09:03:43] state=1 reason=0 pc=0xffffffff8002efa0 ktime_get {'cycles': 8799129099, 'retired': 309864615, 'branches': 30876089, 'taken_branches': 16110353, 'traps': 276998}
+uname -m; cat /proc/cpuinfo; free; test "$(uname -m)" = riscv64 && mount -t tm
+pfs tmpfs /mnt && echo ok > /mnt/check && /bin/sh -c "grep -qx ok /mnt/check" &&
+ sleep 1 && printf "SOC-LINUX-%s\n" PASS
+[09:03:58] state=1 reason=0 pc=0xffffffff8002e62a hrtimer_reprogram.constprop.0 {'cycles': 8979782907, 'retired': 315974180, 'branches': 31490340, 'taken_branches': 16427525, 'traps': 283660}
+riscv64
+processor	: 0
+hart		: 0
+isa		: rv64imac_zicntr_zicsr_zifencei_zca
+mmu		: sv39
+mvendorid	: 0x0
+marchid		: 0x0
+mimpid		: 0x0
+hart isa	: rv64imac_zicntr_zicsr_zifencei_zca
+
+              total        used        free      shared  buff/cache   available
+[09:04:13] state=1 reason=0 pc=0xffffffff8002f374 timekeeping_update {'cycles': 9160556859, 'retired': 322253875, 'branches': 32120351, 'taken_branches': 16753539, 'traps': 289560}
+Mem:         254160        5572      247484         976        1104      244536
+Swap:             0           0           0
+[09:04:28] state=1 reason=0 pc=0xffffffff800dd238 memcpy {'cycles': 9340934835, 'retired': 328604125, 'branches': 32755374, 'taken_branches': 17082689, 'traps': 295382}
+SOC-LINUX-PASS[09:04:38] state=1 reason=0 pc=0xffffffff8002efa0 ktime_get {'cycles': 9459015123, 'retired': 332562261, 'branches': 33150264, 'taken_branches': 17289067, 'traps': 299212}
+
+printf "SOC-RESUME-%s\n" PASS
+# printf "SOC-RESUME-%s\n" PASS
+SOC-RESUME-PASS

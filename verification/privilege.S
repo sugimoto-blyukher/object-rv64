@@ -5,9 +5,18 @@ _start:
     la t0, failed
     csrw mtvec, t0
     # Permit the physical bus address space for S/U. Exercise NAPOT and lock.
+    .ifdef DDR_PAGE_TABLES
+    li s0, 0x81000000
+    li s1, 0x81001000
+    li s2, 0x81002000
+    li t0, 0x200000cf
+    sd t0, 16(s0)           # identity DDR leaf for reading the PTEs in S-mode
+    sd zero, 24(s2)         # ensure the split-fetch second page is absent
+    .else
     la s0, root
     la s1, level1
     la s2, level0
+    .endif
     la s3, data_page
     addi t0, s3, 8
     srli t0, t0, 2
@@ -167,7 +176,9 @@ user_split:
 
 .bss
 .balign 4096
+    .ifndef DDR_PAGE_TABLES
 root:      .skip 4096
 level1:    .skip 4096
 level0:    .skip 4096
+    .endif
 data_page: .skip 4096

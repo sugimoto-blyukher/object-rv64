@@ -1,0 +1,17 @@
+$ python3 verification/ddr_equivalence.py
+Proved 3638 previously unproven $equiv cells.
+
+18. Executing EQUIV_INDUCT pass.
+Found 319 unproven $equiv cells in module equiv:
+  Proving existence of base case for step 1. (2594780 clauses over 961057 variables)
+  Proving induction step 1. (5248573 clauses over 1942458 variables)
+  Proof for induction step holds. Entire workset of 319 cells proven!
+Proved 319 previously unproven $equiv cells.
+
+19. Executing EQUIV_STATUS pass.
+Found 3957 $equiv cells in equiv:
+  Of those cells 3957 are proven and 0 are unproven.
+  Equivalence successfully proven!
+End of script. Logfile hash: 07e98fe050, time: 107.83s, user: 108.20s, system: 1.21s, MEM: 1543.96 MB peak
+Yosys 0.72+2 (git sha1 3b0ab073e, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 50% 1x equiv_simple (54 sec), 42% 1x equiv_induct (45 sec), ...

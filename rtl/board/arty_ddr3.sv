@@ -1,4 +1,12 @@
-module arty_ddr3 #(parameter integer BAUD = 1000000, parameter logic CPU_ENABLED = 1, parameter logic ENABLE_CACHES = 1) (
+module arty_ddr3 #(
+    parameter integer BAUD = 1000000,
+    parameter logic CPU_ENABLED = 1,
+    parameter logic ENABLE_CACHES = 1,
+    parameter integer ICACHE_SETS = 128,
+    parameter integer ICACHE_WAYS = 1,
+    parameter integer DCACHE_SETS = 128,
+    parameter integer DCACHE_WAYS = 1
+) (
     input wire i_clk, i_rst, rx,
     `ifdef DDR_HOST_12
     input wire i_clk12,
@@ -53,7 +61,9 @@ module arty_ddr3 #(parameter integer BAUD = 1000000, parameter logic CPU_ENABLED
     uart_phy #(.CLOCK_HZ(CLOCK_HZ),.BAUD(BAUD)) transport (
         .clk(cpu_clk),.reset(cpu_reset),.rx,.tx,.rx_valid,.rx_error,.rx_data,.tx_valid,.tx_ready,.tx_data
     );
-    soc #(.CLOCK_HZ(CLOCK_HZ),.HAS_DDR(1),.SUPERVISOR(1),.CPU_ENABLED(CPU_ENABLED),.ENABLE_CACHES(ENABLE_CACHES)) system_on_chip (
+    soc #(.CLOCK_HZ(CLOCK_HZ),.HAS_DDR(1),.SUPERVISOR(1),.CPU_ENABLED(CPU_ENABLED),.ENABLE_CACHES(ENABLE_CACHES),
+          .ICACHE_SETS(ICACHE_SETS),.ICACHE_WAYS(ICACHE_WAYS),
+                       .DCACHE_SETS(DCACHE_SETS),.DCACHE_WAYS(DCACHE_WAYS)) system_on_chip (
         .clk(cpu_clk),.reset(cpu_reset),.rx_valid,.rx_error,.rx_data,.tx_ready,.tx_valid,.tx_data,
         .ddr_ready,.ddr_response,.ddr_error,.ddr_rdata,.ddr_request,.ddr_write,.ddr_address,.ddr_wdata,.ddr_mask,
         .trace_valid(),.trace_trap(),.trace_pc(),.trace_data(),.trace_insn(),.trace_rd(),

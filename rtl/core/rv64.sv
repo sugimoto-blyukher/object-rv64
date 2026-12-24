@@ -562,7 +562,13 @@ module rv64 #(
                                 'h341: mepc <= csr_new & ~64'd1;
                                 'h342: mcause <= csr_new;
                                 'h343: mtval <= csr_new;
-                                'h344: stored_mip <= SUPERVISOR ? csr_new & S_INTERRUPTS : 64'b0;
+                                // SEIP reads include the external interrupt level. CSR set/clear
+                                // updates only the software-pending bits, even while SEIP is high.
+                                'h344: if (SUPERVISOR) case (f3[1:0])
+                                    1: stored_mip <= csr_source & S_INTERRUPTS;
+                                    2: stored_mip <= stored_mip | (csr_source & S_INTERRUPTS);
+                                    default: stored_mip <= stored_mip & ~(csr_source & S_INTERRUPTS);
+                                endcase
                                 'hb00: cycles <= csr_new;
                                 'hb02: retired <= csr_new;
                                 default: begin end
